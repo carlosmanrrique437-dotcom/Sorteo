@@ -1,136 +1,672 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rifa por Boletas - En Vivo</title>
-  <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; padding: clamp(12px, 3vw, 36px); background: #f3f4f6; color: #111827; }
-    header, .layout { max-width: 1300px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 20px; }
-    h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.8rem); }
-    .status { font-weight: 700; color: #d97706; }
-    .layout { display: grid; grid-template-columns: 1fr; gap: 20px; }
-    .card { background: #fff; padding: 22px; border-radius: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.07); }
-    input { width: 100%; padding: 12px; margin: 6px 0 14px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 16px; }
-    button { width: 100%; padding: 13px; border: none; border-radius: 10px; background: #2563eb; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; }
-    button.green { background: #059669; margin-top: 10px; }
-    .box-msg { margin-top: 14px; padding: 12px; border-radius: 10px; background: #f9fafb; border: 1px dashed #d1d5db; text-align: center; font-weight: 700; }
-    ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 10px; max-height: 62vh; overflow-y: auto; }
-    li { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; }
-    .badge { background: #dbeafe; color: #1e40af; font-weight: 800; padding: 4px 10px; border-radius: 99px; }
-    @media (min-width: 768px) {
-      .layout { grid-template-columns: 360px 1fr; align-items: start; }
-      ul { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
-    }
-    @media (min-width: 1440px) {
-      body { background: #0f172a; color: #f8fafc; }
-      header, .layout { max-width: 92vw; }
-      .card { background: #1e293b; }
-      input, li, .box-msg { background: #0f172a; color: #f8fafc; border-color: #334155; }
-    }
-  </style>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Administrador de Sorteos</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b1730;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #12284b;
+  padding: 25px;
+  text-align: center;
+}
+
+.contenedor {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: #172c4e;
+  padding: 25px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+}
+
+h1,h2 {
+  margin-top: 0;
+}
+
+input,select {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+}
+
+button {
+  padding: 13px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #ffc83d;
+  color: #10203b;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px;
+}
+
+button:disabled {
+  opacity: .5;
+}
+
+.secundario {
+  background: #475569;
+  color: white;
+}
+
+.ganador {
+  font-size: 35px;
+  color: #ffd447;
+  text-align: center;
+  margin: 25px 0;
+  overflow-wrap: anywhere;
+}
+
+.estadisticas {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.dato {
+  flex: 1;
+  background: #0d1e39;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.numero {
+  font-size: 35px;
+  color: #ffc83d;
+}
+
+.item {
+  padding: 12px;
+  border-bottom: 1px solid #ffffff25;
+}
+
+.aviso {
+  color: #93c5fd;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+</style>
+
 </head>
+
 <body>
-  <header>
-    <h1>🎟️ Sorteo por Boletas</h1>
-    <div id="status" class="status">Conectando con Firebase...</div>
-  </header>
 
-  <main class="layout">
-    <section class="card">
-      <h2>Registrar Boleta</h2>
-      <form id="formBoleta">
-        <label>Nombre completo</label>
-        <input id="nombre" placeholder="Ej. Ana Gómez" required>
-        <label>Número de boleta</label>
-        <input id="boleta" type="number" min="0" placeholder="Ej. 25" required>
-        <button type="submit">Guardar boleta</button>
-      </form>
-      <button id="btnSortear" class="green" type="button">🏆 Elegir ganador al azar</button>
-      <div id="msg" class="box-msg">Esperando registros...</div>
-    </section>
+<header>
 
-    <section class="card">
-      <h2>Boletas registradas (<span id="total">0</span>)</h2>
-      <ul id="lista"></ul>
-    </section>
-  </main>
+<h1>🎛️ ADMINISTRADOR DE SORTEOS</h1>
 
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-  <script>
-    firebase.initializeApp({
-      apiKey: "AIzaSyBH7JNJBi3NOwPLqnPye6Bw4Qle-knKhzs",
-      authDomain: "sorteo-f99b5.firebaseapp.com",
-      databaseURL: "https://sorteo-f99b5-default-rtdb.firebaseio.com",
-      projectId: "sorteo-f99b5",
-      storageBucket: "sorteo-f99b5.firebasestorage.app",
-      messagingSenderId: "97226707330",
-      appId: "1:97226707330:web:bf9b206f2ecb45c9703f9b"
-    });
+<p>Celebración de fin de año</p>
 
-    const db = firebase.database();
-    const boletasRef = db.ref("boletas");
-    const ganadorRef = db.ref("boletasGanador");
-    let listaActual = [];
+</header>
 
-    boletasRef.on("value", (snap) => {
-      const st = document.getElementById("status");
-      st.style.color = "#10b981";
-      st.textContent = "🟢 Conectado en tiempo real";
-      const ul = document.getElementById("lista");
-      ul.innerHTML = "";
-      listaActual = [];
-      const data = snap.val() || {};
-      Object.entries(data).forEach(([num, info]) => {
-        listaActual.push({ boleta: num, nombre: info.nombre });
-        const li = document.createElement("li");
-        const s1 = document.createElement("span"); s1.textContent = info.nombre;
-        const s2 = document.createElement("span"); s2.className = "badge"; s2.textContent = "#" + num;
-        li.append(s1, s2);
-        ul.appendChild(li);
+<div class="contenedor">
+
+<div class="card" id="login">
+
+<h2>🔐 Acceso administrador</h2>
+
+<input
+  id="correo"
+  type="email"
+  placeholder="Correo electrónico"
+>
+
+<input
+  id="clave"
+  type="password"
+  placeholder="Contraseña"
+>
+
+<button id="btnLogin">
+  INGRESAR
+</button>
+
+<p id="mensajeLogin" class="aviso"></p>
+
+</div>
+
+<div id="panel" hidden>
+
+<div class="card">
+
+<h2>📊 Estado del evento</h2>
+
+<div class="estadisticas">
+
+<div class="dato">
+
+<div id="total" class="numero">0</div>
+
+Participantes
+
+</div>
+
+<div class="dato">
+
+<div id="pendientes" class="numero">20</div>
+
+Premios pendientes
+
+</div>
+
+<div class="dato">
+
+<div id="entregados" class="numero">0</div>
+
+Premios sorteados
+
+</div>
+
+</div>
+
+<br>
+
+<button id="crearPremios">
+  🎁 CREAR 20 PREMIOS
+</button>
+
+<button id="salir" class="secundario">
+  Cerrar sesión
+</button>
+
+<p id="mensaje" class="aviso"></p>
+
+</div>
+
+<div class="card">
+
+<h2>🎲 Realizar sorteo</h2>
+
+<p>Selecciona el premio:</p>
+
+<select id="premioSeleccionado"></select>
+
+<br><br>
+
+<button id="btnSortear">
+  🎉 SORTEAR GANADOR
+</button>
+
+<div id="resultado" class="ganador"></div>
+
+</div>
+
+<div class="card">
+
+<h2>🎁 Administrar premios</h2>
+
+<p>Puedes cambiar el nombre antes de sortear cada premio.</p>
+
+<div id="listaPremios"></div>
+
+</div>
+
+<div class="card">
+
+<h2>👥 Participantes inscritos</h2>
+
+<div id="listaParticipantes"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+
+import {
+  getDatabase,
+  ref,
+  onValue,
+  set,
+  update,
+  runTransaction,
+  get
+}
+from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+}
+from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+
+// CONFIGURACIÓN FIREBASE
+
+const firebaseConfig = {
+  apiKey: "TU_API_KEY",
+  authDomain: "sorteo-f99b5.firebaseapp.com",
+  databaseURL: "https://sorteo-f99b5-default-rtdb.firebaseio.com",
+  projectId: "sorteo-f99b5",
+  appId: "TU_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+
+const db = getDatabase(app);
+
+const auth = getAuth(app);
+
+const base = "eventoFinDeAno";
+
+const $ = id => document.getElementById(id);
+
+let participantes = {};
+let premios = {};
+let autorizado = false;
+let escuchando = false;
+
+function mensaje(texto) {
+  $("mensaje").textContent = texto;
+}
+
+// INICIAR SESIÓN
+
+$("btnLogin").addEventListener("click", async () => {
+
+  try {
+
+    await signInWithEmailAndPassword(
+      auth,
+      $("correo").value.trim(),
+      $("clave").value
+    );
+
+  } catch (error) {
+
+    $("mensajeLogin").textContent =
+      "No se pudo ingresar: " + error.code;
+
+  }
+
+});
+
+// VERIFICAR ADMINISTRADOR
+
+onAuthStateChanged(auth, async user => {
+
+  autorizado = false;
+
+  $("panel").hidden = true;
+
+  $("login").hidden = false;
+
+  if (!user) return;
+
+  try {
+
+    const snapshot = await get(
+      ref(db, `administradores/${user.uid}`)
+    );
+
+    if (!snapshot.exists() || snapshot.val().activo !== true) {
+
+      $("mensajeLogin").textContent =
+        "Este usuario no tiene permisos de administrador.";
+
+      return;
+
+    }
+
+    autorizado = true;
+
+    $("panel").hidden = false;
+
+    $("login").hidden = true;
+
+    iniciarEscuchas();
+
+  } catch (error) {
+
+    $("mensajeLogin").textContent =
+      "Error verificando permisos: " + error.code;
+
+  }
+
+});
+
+// CERRAR SESIÓN
+
+$("salir").addEventListener("click", () => {
+  signOut(auth);
+});
+
+// SINCRONIZACIÓN
+
+function iniciarEscuchas() {
+
+  if (escuchando) return;
+
+  escuchando = true;
+
+  onValue(
+    ref(db, `${base}/participantes`),
+    snapshot => {
+
+      participantes = snapshot.val() || {};
+
+      const lista = $("listaParticipantes");
+
+      lista.replaceChildren();
+
+      Object.values(participantes).forEach(p => {
+
+        const item = document.createElement("div");
+
+        item.className = "item";
+
+        item.textContent =
+          (p.ganador ? "🏆 " : "👤 ") + p.nombre;
+
+        lista.appendChild(item);
+
       });
-      document.getElementById("total").textContent = listaActual.length;
-    }, () => {
-      const st = document.getElementById("status");
-      st.style.color = "#ef4444";
-      st.textContent = "🔴 Revisa las Reglas en Firebase";
-    });
 
-    ganadorRef.on("value", (snap) => {
-      if (snap.exists()) {
-        const g = snap.val();
-        const m = document.getElementById("msg");
-        m.style.color = "#2563eb";
-        m.textContent = "🎉 Ganador: " + g.nombre + " (#" + g.boleta + ")";
-      }
-    });
+      $("total").textContent =
+        Object.keys(participantes).length;
 
-    document.getElementById("formBoleta").onsubmit = async (e) => {
-      e.preventDefault();
-      const nombre = document.getElementById("nombre").value.trim();
-      const boleta = document.getElementById("boleta").value.trim();
-      const itemRef = db.ref("boletas/" + boleta);
-      const m = document.getElementById("msg");
-      const ex = await itemRef.get();
-      if (ex.exists()) {
-        m.style.color = "#ef4444";
-        m.textContent = "⚠️ La boleta #" + boleta + " ya está ocupada.";
-        return;
-      }
-      await itemRef.set({ nombre, fecha: new Date().toISOString() });
-      m.style.color = "#10b981";
-      m.textContent = "✅ Boleta #" + boleta + " guardada.";
-      e.target.reset();
-    };
+    },
+    error => mensaje(error.message)
+  );
 
-    document.getElementById("btnSortear").onclick = () => {
-      if (!listaActual.length) return;
-      const g = listaActual[Math.floor(Math.random() * listaActual.length)];
-      ganadorRef.set(g);
-    };
-  </script>
+  onValue(
+    ref(db, `${base}/premios`),
+    snapshot => {
+
+      premios = snapshot.val() || {};
+
+      actualizarPremios();
+
+    },
+    error => mensaje(error.message)
+  );
+
+}
+
+// CREAR 20 PREMIOS
+
+$("crearPremios").addEventListener("click", async () => {
+
+  if (!autorizado) return;
+
+  const referencia = ref(db, `${base}/premios`);
+
+  try {
+
+    const resultado = await runTransaction(
+      referencia,
+      actual => {
+
+        if (actual !== null) return;
+
+        const nuevos = {};
+
+        for (let i = 1; i <= 20; i++) {
+
+          const id = "p" + String(i).padStart(2,"0");
+
+          nuevos[id] = {
+            numero: i,
+            nombre: "Premio " + i,
+            ganador: "",
+            ganadorUid: ""
+          };
+
+        }
+
+        return nuevos;
+
+      },
+      { applyLocally: false }
+    );
+
+    mensaje(
+      resultado.committed
+        ? "✅ Los 20 premios fueron creados."
+        : "Los premios ya existen. No se modificaron."
+    );
+
+  } catch (error) {
+
+    mensaje("Error: " + error.message);
+
+  }
+
+});
+
+// MOSTRAR PREMIOS
+
+function actualizarPremios() {
+
+  const lista = $("listaPremios");
+
+  const selector = $("premioSeleccionado");
+
+  lista.replaceChildren();
+
+  selector.replaceChildren();
+
+  const ordenados = Object.entries(premios)
+    .sort((a,b) => a[1].numero - b[1].numero);
+
+  let pendientes = 0;
+  let entregados = 0;
+
+  ordenados.forEach(([id,p]) => {
+
+    if (p.ganador) {
+      entregados++;
+    } else {
+      pendientes++;
+    }
+
+    const item = document.createElement("div");
+
+    item.className = "item";
+
+    const titulo = document.createElement("p");
+
+    titulo.textContent = "🎁 Premio " + p.numero;
+
+    item.appendChild(titulo);
+
+    if (p.ganador) {
+
+      const texto = document.createElement("p");
+
+      texto.textContent =
+        p.nombre + " | 🏆 " + p.ganador;
+
+      item.appendChild(texto);
+
+    } else {
+
+      const input = document.createElement("input");
+
+      input.value = p.nombre;
+
+      const guardar = document.createElement("button");
+
+      guardar.textContent = "Guardar nombre";
+
+      guardar.addEventListener("click", async () => {
+
+        if (!autorizado || !input.value.trim()) return;
+
+        try {
+
+          await update(
+            ref(db, `${base}/premios/${id}`),
+            { nombre: input.value.trim() }
+          );
+
+          mensaje("✅ Premio actualizado.");
+
+        } catch (error) {
+
+          mensaje(error.message);
+
+        }
+
+      });
+
+      item.append(input, guardar);
+
+      const opcion = document.createElement("option");
+
+      opcion.value = id;
+
+      opcion.textContent =
+        p.numero + ". " + p.nombre;
+
+      selector.appendChild(opcion);
+
+    }
+
+    lista.appendChild(item);
+
+  });
+
+  $("pendientes").textContent = pendientes;
+
+  $("entregados").textContent = entregados;
+
+  $("btnSortear").disabled = pendientes === 0;
+
+}
+
+// REALIZAR SORTEO
+
+$("btnSortear").addEventListener("click", async () => {
+
+  if (!autorizado) return;
+
+  const premioId = $("premioSeleccionado").value;
+
+  if (!premioId) return;
+
+  const elegibles = Object.entries(participantes)
+    .filter(([uid,p]) => p.nombre && !p.ganador);
+
+  if (!elegibles.length) {
+
+    mensaje("No quedan participantes disponibles.");
+
+    return;
+
+  }
+
+  if (!confirm("¿Confirmas realizar este sorteo?")) {
+    return;
+  }
+
+  $("btnSortear").disabled = true;
+
+  const seleccionado =
+    elegibles[Math.floor(Math.random() * elegibles.length)];
+
+  const ganadorUid = seleccionado[0];
+
+  try {
+
+    const resultado = await runTransaction(
+      ref(db, base),
+      evento => {
+
+        if (!evento ||
+            !evento.premios ||
+            !evento.premios[premioId] ||
+            !evento.participantes ||
+            !evento.participantes[ganadorUid]) {
+          return;
+        }
+
+        const premio = evento.premios[premioId];
+
+        const persona = evento.participantes[ganadorUid];
+
+        if (premio.ganador || persona.ganador) {
+          return;
+        }
+
+        premio.ganador = persona.nombre;
+
+        premio.ganadorUid = ganadorUid;
+
+        persona.ganador = true;
+
+        return evento;
+
+      },
+      { applyLocally: false }
+    );
+
+    if (!resultado.committed) {
+
+      mensaje(
+        "El estado cambió. Intenta nuevamente."
+      );
+
+      return;
+
+    }
+
+    const ganador =
+      resultado.snapshot.val()
+        .premios[premioId].ganador;
+
+    $("resultado").textContent =
+      "🎉 " + ganador + " 🎉";
+
+    mensaje("✅ Ganador publicado en vivo.");
+
+  } catch (error) {
+
+    mensaje("Error: " + error.message);
+
+  } finally {
+
+    $("btnSortear").disabled = false;
+
+  }
+
+});
+
+</script>
+
 </body>
 </html>
