@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Administrador | Sorteo Fin de Año</title>
+
+<title>Administrador | Gran Sorteo Nissan</title>
 
 <style>
 :root {
   --fondo: #080e21;
   --tarjeta: #15213b;
-  --borde: #2c3b59;
+  --borde: #30405f;
   --texto: #f6f8ff;
   --secundario: #afbdd5;
   --dorado: #ffd166;
@@ -17,7 +18,9 @@
   --rojo: #ff8585;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -27,7 +30,7 @@ body {
   background: radial-gradient(
     ellipse at top,
     #233d70,
-    var(--fondo) 65%
+    var(--fondo) 70%
   );
 }
 
@@ -43,15 +46,22 @@ header {
 }
 
 h1 {
-  font-size: clamp(28px, 6vw, 44px);
+  font-size: clamp(28px, 6vw, 45px);
   margin: 12px 0;
 }
 
-h2 { margin-top: 0; font-size: 21px; }
+h2 {
+  margin-top: 0;
+  font-size: 21px;
+}
 
-p { line-height: 1.5; }
+p {
+  line-height: 1.5;
+}
 
-.ayuda { color: var(--secundario); }
+.ayuda {
+  color: var(--secundario);
+}
 
 .tarjeta {
   background: rgba(21, 33, 59, .96);
@@ -76,7 +86,11 @@ button {
   border: none;
   border-radius: 10px;
   padding: 13px 18px;
-  background: linear-gradient(135deg, #ffd166, #ff9e46);
+  background: linear-gradient(
+    135deg,
+    #ffd166,
+    #ff9e46
+  );
   color: #171717;
   font-weight: bold;
   font-size: 15px;
@@ -93,21 +107,22 @@ button.secundario {
   color: white;
 }
 
-button.peligro {
-  background: #a93643;
-  color: white;
-}
-
 button.verde {
   background: var(--verde);
   color: #08251e;
 }
 
-.ancho { width: 100%; }
+.ancho {
+  width: 100%;
+}
 
-.oculto { display: none !important; }
+.oculto {
+  display: none !important;
+}
 
-.centro { text-align: center; }
+.centro {
+  text-align: center;
+}
 
 .estadisticas {
   display: grid;
@@ -137,7 +152,9 @@ button.verde {
   align-items: center;
 }
 
-.fila > * { flex: 1; }
+.fila > * {
+  flex: 1;
+}
 
 .elemento {
   padding: 14px;
@@ -145,12 +162,15 @@ button.verde {
   border-radius: 10px;
   margin-top: 10px;
   background: #101b32;
+  overflow-wrap: anywhere;
 }
 
-.elemento strong { color: var(--dorado); }
+.elemento strong {
+  color: var(--dorado);
+}
 
 .ganador {
-  font-size: 27px;
+  font-size: 28px;
   color: var(--verde);
   font-weight: bold;
   margin: 18px 0;
@@ -163,8 +183,13 @@ button.verde {
   overflow-wrap: anywhere;
 }
 
-.error { color: var(--rojo); }
-.exito { color: var(--verde); }
+.error {
+  color: var(--rojo);
+}
+
+.exito {
+  color: var(--verde);
+}
 
 .insignia {
   display: inline-block;
@@ -176,134 +201,261 @@ button.verde {
 }
 
 @media(max-width: 600px) {
-  .estadisticas { grid-template-columns: 1fr; }
-  .fila { flex-direction: column; align-items: stretch; }
+  .estadisticas {
+    grid-template-columns: 1fr;
+  }
+
+  .fila {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <main class="contenedor">
 
 <header>
   <div style="color:var(--dorado)">
-    PANEL PRIVADO DE ADMINISTRACIÓN
+    PANEL DE ADMINISTRACIÓN
   </div>
-  <h1>🎛️ ADMINISTRADOR DE SORTEOS</h1>
-  <p class="ayuda">Celebración de fin de año 🎉</p>
+
+  <h1>🎁 GRAN SORTEO NISSAN</h1>
+
+  <p class="ayuda">
+    Celebración de fin de año 🎉
+  </p>
 </header>
 
 <section class="tarjeta" id="panelLogin">
-  <h2>🔐 Iniciar sesión</h2>
+
+  <h2>🔐 Acceso del organizador</h2>
+
   <p class="ayuda">
     Ingresa con tu cuenta administradora de Firebase.
   </p>
 
   <form id="formLogin">
+
     <label for="correo">Correo electrónico</label>
-    <input id="correo" type="email" required>
+
+    <input
+      id="correo"
+      type="email"
+      autocomplete="username"
+      required
+    >
 
     <label for="clave">Contraseña</label>
-    <input id="clave" type="password" required>
 
-    <button class="ancho" type="submit" id="btnLogin">
+    <input
+      id="clave"
+      type="password"
+      autocomplete="current-password"
+      required
+    >
+
+    <button
+      class="ancho"
+      type="submit"
+      id="btnLogin"
+    >
       INGRESAR AL PANEL
     </button>
+
   </form>
 
-  <div id="mensajeLogin" class="mensaje" role="status"></div>
+  <div
+    id="mensajeLogin"
+    class="mensaje"
+    role="status"
+  ></div>
+
 </section>
 
 <div id="panelAdmin" class="oculto">
 
   <section class="tarjeta">
+
     <div class="fila">
+
       <div>
-        <span class="insignia">✅ Administrador autorizado</span>
-        <p id="usuarioAdmin" class="ayuda"></p>
+        <span class="insignia">
+          ✅ Administrador autorizado
+        </span>
+
+        <p
+          id="usuarioAdmin"
+          class="ayuda"
+        ></p>
       </div>
-      <button id="btnSalir" class="secundario">
+
+      <button
+        id="btnSalir"
+        class="secundario"
+        type="button"
+      >
         Cerrar sesión
       </button>
+
     </div>
+
   </section>
 
   <section class="estadisticas">
+
     <div class="estadistica">
-      <div class="numero" id="cantidadParticipantes">0</div>
+      <div
+        class="numero"
+        id="cantidadParticipantes"
+      >0</div>
+
       <p>👥 Participantes</p>
     </div>
 
     <div class="estadistica">
-      <div class="numero" id="cantidadPendientes">0</div>
+      <div
+        class="numero"
+        id="cantidadPendientes"
+      >0</div>
+
       <p>🎁 Premios pendientes</p>
     </div>
 
     <div class="estadistica">
-      <div class="numero" id="cantidadSorteados">0</div>
+      <div
+        class="numero"
+        id="cantidadSorteados"
+      >0</div>
+
       <p>🏆 Premios sorteados</p>
     </div>
+
   </section>
 
   <section class="tarjeta">
-    <h2>🎁 Configurar los 20 premios</h2>
+
+    <h2>🎁 Premios Nissan</h2>
+
     <p class="ayuda">
-      Puedes crear los premios iniciales y cambiar sus nombres
-      antes de realizar los sorteos.
+      Carga los 23 premios oficiales.
+      Puedes modificar sus nombres antes de sortearlos.
     </p>
 
-    <button id="btnCrearPremios">
-      🎁 CREAR LOS 20 PREMIOS
+    <button
+      id="btnCrearPremios"
+      type="button"
+    >
+      🎁 CARGAR LOS 23 PREMIOS NISSAN
     </button>
 
     <div id="listaPremiosAdmin"></div>
-    <div id="mensajePremios" class="mensaje" role="status"></div>
+
+    <div
+      id="mensajePremios"
+      class="mensaje"
+      role="status"
+    ></div>
+
   </section>
 
   <section class="tarjeta">
+
     <h2>🎲 Realizar sorteo</h2>
 
-    <label for="selectorPremio">Selecciona el premio</label>
+    <p class="ayuda">
+      Selecciona un premio pendiente y sortéalo
+      entre los participantes que todavía no han ganado.
+    </p>
+
+    <label for="selectorPremio">
+      Selecciona el premio
+    </label>
+
     <select id="selectorPremio">
-      <option value="">Selecciona un premio pendiente</option>
+      <option value="">
+        Selecciona un premio pendiente
+      </option>
     </select>
 
-    <button id="btnSortear" class="ancho verde">
+    <button
+      id="btnSortear"
+      class="ancho verde"
+      type="button"
+    >
       🎲 SORTEAR GANADOR
     </button>
 
-    <div id="resultado" class="centro oculto">
-      <p class="ayuda">🎉 GANADOR SELECCIONADO</p>
-      <div class="ganador" id="nombreGanador"></div>
+    <div
+      id="resultado"
+      class="centro oculto"
+    >
+
+      <p class="ayuda">
+        🎉 GANADOR SELECCIONADO
+      </p>
+
+      <div
+        class="ganador"
+        id="nombreGanador"
+      ></div>
+
       <p id="premioGanado"></p>
 
       <div class="fila">
-        <button id="btnConfirmar" class="verde">
+
+        <button
+          id="btnConfirmar"
+          class="verde"
+          type="button"
+        >
           ✅ CONFIRMAR Y PUBLICAR
         </button>
-        <button id="btnCancelar" class="secundario">
+
+        <button
+          id="btnCancelar"
+          class="secundario"
+          type="button"
+        >
           🔄 CANCELAR SELECCIÓN
         </button>
+
       </div>
+
     </div>
 
-    <div id="mensajeSorteo" class="mensaje" role="status"></div>
+    <div
+      id="mensajeSorteo"
+      class="mensaje"
+      role="status"
+    ></div>
+
   </section>
 
   <section class="tarjeta">
+
     <h2>👥 Participantes inscritos</h2>
+
     <div id="listaParticipantes"></div>
+
   </section>
 
   <section class="tarjeta">
+
     <h2>🏆 Historial de ganadores</h2>
+
     <div id="listaGanadoresAdmin"></div>
+
   </section>
 
 </div>
+
 </main>
 
 <script type="module">
+
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
@@ -319,13 +471,14 @@ import {
   getDatabase,
   ref,
   get,
-  set,
   update,
   onValue,
   push,
   serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+// CONFIGURACIÓN FIREBASE
 
 const firebaseConfig = {
   apiKey: "AIzaSyBH7jNJB13NOwPLqnPYe68w4Qle-knKhzs",
@@ -345,27 +498,73 @@ const db = getDatabase(app);
 const ruta = "eventoFinDeAno";
 const $ = id => document.getElementById(id);
 
+// LISTADO OFICIAL DE PREMIOS
+
+const premiosNissan = [
+  "NISSAN GTR SKYLINE STREET FIGHTER 1:24",
+  "ROMPEVIENTOS M GTR NISSAN BLANCO/ROJO",
+  "HOODIE CLASICO M NISSAN BLANCO HUESO",
+  "HOODIE CLASICO S NISSAN AZUL CIELO",
+  "HOODIE CLASICO M NISSAN ROSA",
+  "HOODIE L GTR NISSAN AZUL/GRIS",
+  "HOODIE M E-POWER NEGRO",
+  "HOODIE M GTR NISSAN BLANCO/NEGRO",
+  "SACO CREMALLERA 3/4 M NISSAN CAFE",
+  "SACO CREMALLERA 3/4 M NISSAN NEGRO",
+  "SACO CREMALLERA 3/4 M NISSAN VERDE",
+  "MUG 1 LT CAMELBACK PURPURA NEGRO",
+  "CHALECO L NISAN VERDE/BEIGE",
+  "NISSAN GTR R35 GRIS OSCURO ARMABLE AOSHIMA 1:24",
+  "MUG 590 MLT CAMELBACK NISSAN ROJO",
+  "CAMISA T-SHIRT M NISSAN TESTIGOS 300ZX NEGRA",
+  "CAMISA T-SHIRT M MODELOS Z BLANCO HUESO/NEGRO",
+  "GORRA BITONO NISSAN CREMA/BEIGE",
+  "GORRA BITONO NISSAN CREMA/VERDE",
+  "GORRA CLASICA NISSAN TIPO SEGA NEGRO",
+  'SOMBRILLA GRIS OSCURO NISSAN CLIP 23" 1 LOGO',
+  'SOMBRILLA LILA NISSAN CLIP 23" 1 LOGO',
+  'SOMBRILLA VERDE M NISSAN CLIP 23" 1 LOGO'
+];
+
 let participantes = {};
 let premios = {};
 let ganadores = {};
+
 let seleccion = null;
 let escuchas = [];
+let autorizado = false;
+let publicando = false;
 
 function texto(tag, contenido, clase = "") {
   const e = document.createElement(tag);
   e.textContent = contenido;
+
   if (clase) e.className = clase;
+
   return e;
 }
 
 function mensaje(id, contenido, error = false) {
   $(id).textContent = contenido;
-  $(id).className = "mensaje " + (error ? "error" : "exito");
+  $(id).className =
+    "mensaje " + (error ? "error" : "exito");
 }
 
 function errorLegible(error) {
   console.error(error);
-  return error.message || "No se pudo completar la operación.";
+
+  const errores = {
+    "auth/invalid-credential":
+      "Correo o contraseña incorrectos.",
+    "auth/operation-not-allowed":
+      "Activa correo y contraseña en Firebase Authentication.",
+    "PERMISSION_DENIED":
+      "Firebase rechazó la operación. Revisa los permisos."
+  };
+
+  return errores[error.code] ||
+    error.message ||
+    "No se pudo completar la operación.";
 }
 
 function detenerEscuchas() {
@@ -374,22 +573,30 @@ function detenerEscuchas() {
 }
 
 function mostrarLogin() {
+  autorizado = false;
   detenerEscuchas();
+
   $("panelLogin").classList.remove("oculto");
   $("panelAdmin").classList.add("oculto");
 }
 
 function mostrarAdmin(user) {
+  autorizado = true;
+
   $("panelLogin").classList.add("oculto");
   $("panelAdmin").classList.remove("oculto");
+
   $("usuarioAdmin").textContent = user.email || "";
 }
+
+// INICIO DE SESIÓN
 
 $("formLogin").addEventListener("submit", async e => {
   e.preventDefault();
 
   const boton = $("btnLogin");
   boton.disabled = true;
+
   mensaje("mensajeLogin", "Verificando acceso...");
 
   try {
@@ -398,14 +605,22 @@ $("formLogin").addEventListener("submit", async e => {
       $("correo").value.trim(),
       $("clave").value
     );
+
   } catch (error) {
-    mensaje("mensajeLogin", errorLegible(error), true);
+    mensaje(
+      "mensajeLogin",
+      errorLegible(error),
+      true
+    );
+
   } finally {
     boton.disabled = false;
   }
 });
 
-$("btnSalir").addEventListener("click", () => signOut(auth));
+$("btnSalir").addEventListener("click", async () => {
+  await signOut(auth);
+});
 
 onAuthStateChanged(auth, async user => {
   mostrarLogin();
@@ -423,6 +638,7 @@ onAuthStateChanged(auth, async user => {
         "Esta cuenta no tiene permisos de administrador.",
         true
       );
+
       await signOut(auth);
       return;
     }
@@ -431,10 +647,17 @@ onAuthStateChanged(auth, async user => {
     escucharDatos();
 
   } catch (error) {
-    mensaje("mensajeLogin", errorLegible(error), true);
+    mensaje(
+      "mensajeLogin",
+      errorLegible(error),
+      true
+    );
+
     await signOut(auth);
   }
 });
+
+// ESCUCHAR FIREBASE EN TIEMPO REAL
 
 function escucharDatos() {
   detenerEscuchas();
@@ -445,7 +668,11 @@ function escucharDatos() {
       participantes = snapshot.val() || {};
       renderizar();
     },
-    error => mensaje("mensajeSorteo", errorLegible(error), true)
+    error => mensaje(
+      "mensajeSorteo",
+      errorLegible(error),
+      true
+    )
   ));
 
   escuchas.push(onValue(
@@ -454,7 +681,11 @@ function escucharDatos() {
       premios = snapshot.val() || {};
       renderizar();
     },
-    error => mensaje("mensajePremios", errorLegible(error), true)
+    error => mensaje(
+      "mensajePremios",
+      errorLegible(error),
+      true
+    )
   ));
 
   escuchas.push(onValue(
@@ -463,13 +694,19 @@ function escucharDatos() {
       ganadores = snapshot.val() || {};
       renderizar();
     },
-    error => mensaje("mensajeSorteo", errorLegible(error), true)
+    error => mensaje(
+      "mensajeSorteo",
+      errorLegible(error),
+      true
+    )
   ));
 }
 
 function ganadoresIds() {
   return new Set(
-    Object.values(ganadores).map(g => g.uid)
+    Object.values(ganadores)
+      .map(g => g.uid)
+      .filter(Boolean)
   );
 }
 
@@ -487,86 +724,124 @@ function renderizar() {
   $("cantidadSorteados").textContent =
     listaGanadores.length;
 
-  // Premios
+  // PREMIOS
+
   const contenedorPremios = $("listaPremiosAdmin");
   contenedorPremios.replaceChildren();
 
   const selector = $("selectorPremio");
   const valorAnterior = selector.value;
+
   selector.replaceChildren(
     new Option("Selecciona un premio pendiente", "")
   );
 
-  listaPremios.forEach(([id, premio]) => {
-    const div = texto("div", "", "elemento");
-    div.appendChild(
-      texto("strong", premio.nombre || "Premio")
-    );
+  listaPremios
+    .sort(([a], [b]) => a.localeCompare(b))
+    .forEach(([id, premio]) => {
 
-    div.appendChild(
-      texto(
-        "p",
-        premio.sorteado ? "✅ Sorteado" : "⏳ Pendiente",
-        "ayuda"
-      )
-    );
+      const div = texto("div", "", "elemento");
 
-    if (!premio.sorteado) {
-      const boton = texto("button", "✏️ Cambiar nombre", "secundario");
+      div.appendChild(
+        texto("strong", premio.nombre || "Premio")
+      );
 
-      boton.addEventListener("click", async () => {
-        const nuevo = prompt(
-          "Nuevo nombre del premio:",
-          premio.nombre
+      div.appendChild(
+        texto(
+          "p",
+          premio.sorteado ? "✅ Sorteado" : "⏳ Pendiente",
+          "ayuda"
+        )
+      );
+
+      if (!premio.sorteado) {
+        const boton = texto(
+          "button",
+          "✏️ Cambiar nombre",
+          "secundario"
         );
 
-        if (nuevo === null) return;
+        boton.type = "button";
 
-        const nombre = nuevo.trim();
-
-        if (!nombre || nombre.length > 100) {
-          mensaje(
-            "mensajePremios",
-            "El nombre debe tener entre 1 y 100 caracteres.",
-            true
+        boton.addEventListener("click", async () => {
+          const nuevo = prompt(
+            "Nuevo nombre del premio:",
+            premio.nombre
           );
-          return;
-        }
 
-        try {
-          await update(
-            ref(db, `${ruta}/premios/${id}`),
-            { nombre }
-          );
-          mensaje("mensajePremios", "Premio actualizado.");
-        } catch (error) {
-          mensaje("mensajePremios", errorLegible(error), true);
-        }
-      });
+          if (nuevo === null) return;
 
-      div.appendChild(boton);
-      selector.add(new Option(premio.nombre, id));
-    }
+          const nombre = nuevo.trim();
 
-    contenedorPremios.appendChild(div);
-  });
+          if (!nombre || nombre.length > 100) {
+            mensaje(
+              "mensajePremios",
+              "El nombre debe tener entre 1 y 100 caracteres.",
+              true
+            );
+            return;
+          }
 
-  if ([...selector.options].some(o => o.value === valorAnterior)) {
+          try {
+            await update(
+              ref(db, `${ruta}/premios/${id}`),
+              { nombre }
+            );
+
+            mensaje(
+              "mensajePremios",
+              "Premio actualizado."
+            );
+
+          } catch (error) {
+            mensaje(
+              "mensajePremios",
+              errorLegible(error),
+              true
+            );
+          }
+        });
+
+        div.appendChild(boton);
+
+        selector.add(
+          new Option(premio.nombre, id)
+        );
+      }
+
+      contenedorPremios.appendChild(div);
+    });
+
+  if (
+    [...selector.options].some(
+      o => o.value === valorAnterior
+    )
+  ) {
     selector.value = valorAnterior;
   }
 
-  // Participantes
-  const contenedorParticipantes = $("listaParticipantes");
+  // PARTICIPANTES
+
+  const contenedorParticipantes =
+    $("listaParticipantes");
+
   contenedorParticipantes.replaceChildren();
 
-  const listaParticipantes = Object.entries(participantes)
-    .sort((a, b) =>
-      (a[1].nombre || "").localeCompare(b[1].nombre || "")
-    );
+  const listaParticipantes =
+    Object.entries(participantes)
+      .sort((a, b) =>
+        (a[1].nombre || "").localeCompare(
+          b[1].nombre || ""
+        )
+      );
 
   if (!listaParticipantes.length) {
     contenedorParticipantes.appendChild(
-      texto("p", "Todavía no hay participantes.", "ayuda")
+      texto(
+        "p",
+        "Todavía no hay participantes.",
+        "ayuda"
+      )
     );
   }
 
@@ -576,19 +851,28 @@ function renderizar() {
     contenedorParticipantes.appendChild(
       texto(
         "div",
-        `${persona.nombre || "Sin nombre"} ${gano ? "🏆" : "🎟️"}`,
+        `${persona.nombre || "Sin nombre"} ${
+          gano ? "🏆" : "🎟️"
+        }`,
         "elemento"
       )
     );
   });
 
-  // Ganadores
-  const contenedorGanadores = $("listaGanadoresAdmin");
+  // GANADORES
+
+  const contenedorGanadores =
+    $("listaGanadoresAdmin");
+
   contenedorGanadores.replaceChildren();
 
   if (!listaGanadores.length) {
     contenedorGanadores.appendChild(
-      texto("p", "Todavía no hay ganadores.", "ayuda")
+      texto(
+        "p",
+        "Todavía no hay ganadores.",
+        "ayuda"
+      )
     );
   }
 
@@ -598,53 +882,87 @@ function renderizar() {
       contenedorGanadores.appendChild(
         texto(
           "div",
-          `🏆 ${g.nombre || "Ganador"} | 🎁 ${g.premio || "Premio"}`,
+          `🏆 ${g.nombre || "Ganador"} | 🎁 ${
+            g.premio || "Premio"
+          }`,
           "elemento"
         )
       );
     });
 }
 
-// Crear premios sin borrar los existentes
+// CARGAR LOS 23 PREMIOS NISSAN
+
 $("btnCrearPremios").addEventListener("click", async () => {
+  if (!autorizado) return;
+
   const boton = $("btnCrearPremios");
   boton.disabled = true;
 
   try {
+    const premiosRef = ref(db, `${ruta}/premios`);
+    const snapshot = await get(premiosRef);
+    const existentes = snapshot.val() || {};
+
     const cambios = {};
 
-    for (let i = 1; i <= 20; i++) {
-      const id = `premio${String(i).padStart(2, "0")}`;
+    premiosNissan.forEach((nombre, indice) => {
+      const id =
+        `premio${String(indice + 1).padStart(2, "0")}`;
 
-      if (!premios[id]) {
+      // Conservar los premios que ya existen
+      if (!existentes[id]) {
         cambios[id] = {
-          nombre: `Premio ${i}`,
+          nombre,
           sorteado: false
         };
       }
-    }
+    });
 
     if (!Object.keys(cambios).length) {
-      mensaje("mensajePremios", "Los 20 premios ya existen.");
+      mensaje(
+        "mensajePremios",
+        "Los 23 premios ya existen. Puedes cambiar sus nombres con el botón correspondiente."
+      );
       return;
     }
 
-    await update(ref(db, `${ruta}/premios`), cambios);
-    mensaje("mensajePremios", "¡Premios creados correctamente!");
+    await update(premiosRef, cambios);
+
+    mensaje(
+      "mensajePremios",
+      "🎉 ¡Premios Nissan cargados correctamente!"
+    );
 
   } catch (error) {
-    mensaje("mensajePremios", errorLegible(error), true);
+    mensaje(
+      "mensajePremios",
+      errorLegible(error),
+      true
+    );
+
   } finally {
     boton.disabled = false;
   }
 });
 
-// Selección aleatoria
+// SELECCIÓN ALEATORIA
+
 $("btnSortear").addEventListener("click", () => {
+  if (!autorizado || publicando) return;
+
   const premioId = $("selectorPremio").value;
 
-  if (!premioId || !premios[premioId] || premios[premioId].sorteado) {
-    mensaje("mensajeSorteo", "Selecciona un premio pendiente.", true);
+  if (
+    !premioId ||
+    !premios[premioId] ||
+    premios[premioId].sorteado
+  ) {
+    mensaje(
+      "mensajeSorteo",
+      "Selecciona un premio pendiente.",
+      true
+    );
     return;
   }
 
@@ -662,17 +980,22 @@ $("btnSortear").addEventListener("click", () => {
     return;
   }
 
+  // Selección aleatoria con Web Crypto
   const bytes = new Uint32Array(1);
-  const limite = Math.floor(4294967296 / elegibles.length)
+
+  const limite =
+    Math.floor(4294967296 / elegibles.length)
     * elegibles.length;
 
   let numero;
+
   do {
     crypto.getRandomValues(bytes);
     numero = bytes[0];
   } while (numero >= limite);
 
   const indice = numero % elegibles.length;
+
   const [uid, persona] = elegibles[indice];
 
   seleccion = {
@@ -682,8 +1005,12 @@ $("btnSortear").addEventListener("click", () => {
     premio: premios[premioId].nombre
   };
 
-  $("nombreGanador").textContent = seleccion.nombre;
-  $("premioGanado").textContent = "🎁 " + seleccion.premio;
+  $("nombreGanador").textContent =
+    seleccion.nombre;
+
+  $("premioGanado").textContent =
+    "🎁 " + seleccion.premio;
+
   $("resultado").classList.remove("oculto");
 
   mensaje(
@@ -692,41 +1019,68 @@ $("btnSortear").addEventListener("click", () => {
   );
 });
 
+// CANCELAR SELECCIÓN
+
 $("btnCancelar").addEventListener("click", () => {
+  if (publicando) return;
+
   seleccion = null;
+
   $("resultado").classList.add("oculto");
-  mensaje("mensajeSorteo", "Selección cancelada.");
+
+  mensaje(
+    "mensajeSorteo",
+    "Selección cancelada."
+  );
 });
 
+// CONFIRMAR Y PUBLICAR GANADOR
+
 $("btnConfirmar").addEventListener("click", async () => {
-  if (!seleccion) return;
+  if (!autorizado || !seleccion || publicando) return;
+
+  publicando = true;
 
   const boton = $("btnConfirmar");
   boton.disabled = true;
 
   try {
-    const actual = seleccion;
+    const actual = { ...seleccion };
 
-    // Consultar el estado más reciente
-    const [premioSnap, ganadoresSnap, participanteSnap] =
-      await Promise.all([
-        get(ref(db, `${ruta}/premios/${actual.premioId}`)),
-        get(ref(db, `${ruta}/ganadores`)),
-        get(ref(db, `${ruta}/participantes/${actual.uid}`))
-      ]);
+    const [
+      premioSnap,
+      ganadoresSnap,
+      participanteSnap
+    ] = await Promise.all([
+      get(ref(db, `${ruta}/premios/${actual.premioId}`)),
+      get(ref(db, `${ruta}/ganadores`)),
+      get(ref(db, `${ruta}/participantes/${actual.uid}`))
+    ]);
 
     if (!participanteSnap.exists()) {
-      throw new Error("El participante ya no existe.");
+      throw new Error(
+        "El participante ya no existe."
+      );
     }
 
-    if (!premioSnap.exists() || premioSnap.val().sorteado) {
-      throw new Error("Este premio ya fue sorteado.");
+    if (
+      !premioSnap.exists() ||
+      premioSnap.val().sorteado
+    ) {
+      throw new Error(
+        "Este premio ya fue sorteado."
+      );
     }
 
-    const actuales = Object.values(ganadoresSnap.val() || {});
+    const actuales =
+      Object.values(ganadoresSnap.val() || {});
 
-    if (actuales.some(g => g.uid === actual.uid)) {
-      throw new Error("Este participante ya ganó otro premio.");
+    if (
+      actuales.some(g => g.uid === actual.uid)
+    ) {
+      throw new Error(
+        "Este participante ya ganó otro premio."
+      );
     }
 
     const ganadorId = push(
@@ -743,11 +1097,14 @@ $("btnConfirmar").addEventListener("click", async () => {
       fecha: serverTimestamp()
     };
 
-    cambios[`premios/${actual.premioId}/sorteado`] = true;
+    cambios[`premios/${actual.premioId}/sorteado`] =
+      true;
 
+    // Publicación conjunta del premio y ganador
     await update(ref(db, ruta), cambios);
 
     seleccion = null;
+
     $("resultado").classList.add("oculto");
 
     mensaje(
@@ -756,11 +1113,19 @@ $("btnConfirmar").addEventListener("click", async () => {
     );
 
   } catch (error) {
-    mensaje("mensajeSorteo", errorLegible(error), true);
+    mensaje(
+      "mensajeSorteo",
+      errorLegible(error),
+      true
+    );
+
   } finally {
+    publicando = false;
     boton.disabled = false;
   }
 });
+
 </script>
+
 </body>
 </html>
