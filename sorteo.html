@@ -1,348 +1,136 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sorteo en Vivos</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rifa por Boletas - En Vivo</title>
   <style>
-    :root {
-      --bg: #f3f4f6;
-      --card: #ffffff;
-      --text: #111827;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --success: #059669;
-      --success-hover: #047857;
-      --badge-bg: #dbeafe;
-      --badge-text: #1e40af;
-      --border: #e5e7eb;
-    }
-
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: clamp(12px, 3vw, 40px);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    header {
-      width: 100%;
-      max-width: 1400px;
-      text-align: center;
-      margin-bottom: clamp(16px, 2.5vw, 32px);
-    }
-
-    h1 {
-      margin: 0 0 8px 0;
-      font-size: clamp(1.5rem, 3vw, 3rem);
-    }
-
-    .status {
-      font-size: clamp(0.85rem, 1.3vw, 1.35rem);
-      font-weight: 600;
-      color: var(--success);
-    }
-
-    /* Vista Teléfono: 1 columna */
-    .layout {
-      width: 100%;
-      max-width: 1400px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: clamp(16px, 2.5vw, 32px);
-    }
-
-    .card {
-      background: var(--card);
-      padding: clamp(18px, 2.5vw, 36px);
-      border-radius: 16px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
-    }
-
-    h2 {
-      margin-top: 0;
-      font-size: clamp(1.15rem, 1.8vw, 2rem);
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 16px;
-    }
-
-    label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 6px;
-      font-size: clamp(0.9rem, 1.2vw, 1.3rem);
-    }
-
-    input {
-      width: 100%;
-      padding: clamp(12px, 1.2vw, 18px);
-      margin-bottom: 16px;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      font-size: clamp(1rem, 1.3vw, 1.4rem);
-    }
-
-    input:focus {
-      outline: 2px solid var(--primary);
-      border-color: transparent;
-    }
-
-    button {
-      width: 100%;
-      padding: clamp(13px, 1.3vw, 20px);
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      font-size: clamp(1rem, 1.3vw, 1.45rem);
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
-    }
-
-    button:hover, button:focus-visible {
-      background: var(--primary-hover);
-      outline: 3px solid #93c5fd;
-    }
-
-    button:active {
-      transform: scale(0.99);
-    }
-
-    button.sortear {
-      background: var(--success);
-      margin-top: 12px;
-    }
-
-    button.sortear:hover, button.sortear:focus-visible {
-      background: var(--success-hover);
-      outline: 3px solid #6ee7b7;
-    }
-
-    .ganador-box {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 12px;
-      text-align: center;
-      font-weight: 700;
-      font-size: clamp(1rem, 1.6vw, 1.8rem);
-      min-height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #f9fafb;
-      border: 1px dashed var(--border);
-    }
-
-    ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      max-height: 60vh;
-      overflow-y: auto;
-    }
-
-    li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: clamp(10px, 1.2vw, 18px) 14px;
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: clamp(0.95rem, 1.3vw, 1.45rem);
-      font-weight: 500;
-    }
-
-    .boleta-badge {
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: clamp(0.9rem, 1.2vw, 1.35rem);
-    }
-
-    /* Vista PC y Tablet horizontal */
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: clamp(12px, 3vw, 36px); background: #f3f4f6; color: #111827; }
+    header, .layout { max-width: 1300px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 20px; }
+    h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.8rem); }
+    .status { font-weight: 700; color: #d97706; }
+    .layout { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .card { background: #fff; padding: 22px; border-radius: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.07); }
+    input { width: 100%; padding: 12px; margin: 6px 0 14px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 16px; }
+    button { width: 100%; padding: 13px; border: none; border-radius: 10px; background: #2563eb; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    button.green { background: #059669; margin-top: 10px; }
+    .box-msg { margin-top: 14px; padding: 12px; border-radius: 10px; background: #f9fafb; border: 1px dashed #d1d5db; text-align: center; font-weight: 700; }
+    ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 10px; max-height: 62vh; overflow-y: auto; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; }
+    .badge { background: #dbeafe; color: #1e40af; font-weight: 800; padding: 4px 10px; border-radius: 99px; }
     @media (min-width: 768px) {
-      .layout {
-        grid-template-columns: 380px 1fr;
-        align-items: start;
-      }
-      ul {
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      }
+      .layout { grid-template-columns: 360px 1fr; align-items: start; }
+      ul { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
     }
-
-    /* Vista Smart TV (Full HD / 4K) */
     @media (min-width: 1440px) {
-      :root {
-        --bg: #0f172a;
-        --card: #1e293b;
-        --text: #f8fafc;
-        --border: #334155;
-      }
-      header, .layout {
-        max-width: 92vw;
-      }
-      .layout {
-        grid-template-columns: 520px 1fr;
-      }
-      input {
-        background: #0f172a;
-        color: #f8fafc;
-        border-color: #475569;
-      }
-      li, .ganador-box {
-        background: #0f172a;
-      }
-      ul {
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        max-height: 72vh;
-      }
+      body { background: #0f172a; color: #f8fafc; }
+      header, .layout { max-width: 92vw; }
+      .card { background: #1e293b; }
+      input, li, .box-msg { background: #0f172a; color: #f8fafc; border-color: #334155; }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>🎟️ Sorteo en Vivo</h1>
-    <div id="estadoConexion" class="status">Conectando con Firebase...</div>
+    <h1>🎟️ Sorteo por Boletas</h1>
+    <div id="status" class="status">Conectando con Firebase...</div>
   </header>
 
   <main class="layout">
     <section class="card">
-      <h2>Registrar Participante</h2>
-      <form id="formSorteo">
-        <label for="nombre">Nombre completo</label>
-        <input type="text" id="nombre" placeholder="Ej. Juan Pérez" required />
-
-        <label for="boleta">Número de boleta</label>
-        <input type="number" id="boleta" placeholder="Ej. 42" min="0" required />
-
-        <button type="submit">Registrar boleta</button>
+      <h2>Registrar Boleta</h2>
+      <form id="formBoleta">
+        <label>Nombre completo</label>
+        <input id="nombre" placeholder="Ej. Ana Gómez" required>
+        <label>Número de boleta</label>
+        <input id="boleta" type="number" min="0" placeholder="Ej. 25" required>
+        <button type="submit">Guardar boleta</button>
       </form>
-
-      <button id="btnGanador" class="sortear" type="button">🏆 Elegir ganador al azar</button>
-      <div id="mensaje" class="ganador-box">Esperando registros...</div>
+      <button id="btnSortear" class="green" type="button">🏆 Elegir ganador al azar</button>
+      <div id="msg" class="box-msg">Esperando registros...</div>
     </section>
 
     <section class="card">
-      <h2>Boletas registradas (<span id="contador">0</span>)</h2>
-      <ul id="listaParticipantes"></ul>
+      <h2>Boletas registradas (<span id="total">0</span>)</h2>
+      <ul id="lista"></ul>
     </section>
   </main>
 
-  <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { getDatabase, ref, set, get, onValue } from "https://gstatic.com";
-
-    const firebaseConfig = {
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script>
+    firebase.initializeApp({
       apiKey: "AIzaSyBH7JNJBi3NOwPLqnPye6Bw4Qle-knKhzs",
       authDomain: "sorteo-f99b5.firebaseapp.com",
       databaseURL: "https://sorteo-f99b5-default-rtdb.firebaseio.com",
       projectId: "sorteo-f99b5",
       storageBucket: "sorteo-f99b5.firebasestorage.app",
       messagingSenderId: "97226707330",
-      appId: "1:97226707330:web:bf9b206f2ecb45c9703f9b",
-      measurementId: "G-B64BYBFF7Q"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-    const boletasRef = ref(db, "boletas");
-
-    const form = document.getElementById("formSorteo");
-    const lista = document.getElementById("listaParticipantes");
-    const contador = document.getElementById("contador");
-    const mensaje = document.getElementById("mensaje");
-    const estadoConexion = document.getElementById("estadoConexion");
-    const btnGanador = document.getElementById("btnGanador");
-
-    let participantesActuales = [];
-
-    onValue(boletasRef, (snapshot) => {
-      estadoConexion.style.color = "#10b981";
-      estadoConexion.textContent = "🟢 Conectado en tiempo real";
-      lista.innerHTML = "";
-      participantesActuales = [];
-
-      const datos = snapshot.val();
-      if (datos) {
-        Object.entries(datos).forEach(([numBoleta, info]) => {
-          participantesActuales.push({ boleta: numBoleta, ...info });
-
-          const li = document.createElement("li");
-          const spanNombre = document.createElement("span");
-          spanNombre.textContent = info.nombre;
-
-          const spanBoleta = document.createElement("span");
-          spanBoleta.className = "boleta-badge";
-          spanBoleta.textContent = `#${numBoleta}`;
-
-          li.append(spanNombre, spanBoleta);
-          lista.appendChild(li);
-        });
-      }
-      contador.textContent = participantesActuales.length;
-    }, (error) => {
-      estadoConexion.style.color = "#ef4444";
-      estadoConexion.textContent = "🔴 Sin permisos: revisa las Reglas en Firebase";
-      console.error(error);
+      appId: "1:97226707330:web:bf9b206f2ecb45c9703f9b"
     });
 
-    form.addEventListener("submit", async (e) => {
+    const db = firebase.database();
+    const boletasRef = db.ref("boletas");
+    const ganadorRef = db.ref("boletasGanador");
+    let listaActual = [];
+
+    boletasRef.on("value", (snap) => {
+      const st = document.getElementById("status");
+      st.style.color = "#10b981";
+      st.textContent = "🟢 Conectado en tiempo real";
+      const ul = document.getElementById("lista");
+      ul.innerHTML = "";
+      listaActual = [];
+      const data = snap.val() || {};
+      Object.entries(data).forEach(([num, info]) => {
+        listaActual.push({ boleta: num, nombre: info.nombre });
+        const li = document.createElement("li");
+        const s1 = document.createElement("span"); s1.textContent = info.nombre;
+        const s2 = document.createElement("span"); s2.className = "badge"; s2.textContent = "#" + num;
+        li.append(s1, s2);
+        ul.appendChild(li);
+      });
+      document.getElementById("total").textContent = listaActual.length;
+    }, () => {
+      const st = document.getElementById("status");
+      st.style.color = "#ef4444";
+      st.textContent = "🔴 Revisa las Reglas en Firebase";
+    });
+
+    ganadorRef.on("value", (snap) => {
+      if (snap.exists()) {
+        const g = snap.val();
+        const m = document.getElementById("msg");
+        m.style.color = "#2563eb";
+        m.textContent = "🎉 Ganador: " + g.nombre + " (#" + g.boleta + ")";
+      }
+    });
+
+    document.getElementById("formBoleta").onsubmit = async (e) => {
       e.preventDefault();
       const nombre = document.getElementById("nombre").value.trim();
       const boleta = document.getElementById("boleta").value.trim();
-      const boletaEspecificaRef = ref(db, `boletas/${boleta}`);
-
-      try {
-        const existe = await get(boletaEspecificaRef);
-        if (existe.exists()) {
-          mensaje.style.color = "#ef4444";
-          mensaje.textContent = `⚠️ La boleta #${boleta} ya está ocupada.`;
-          return;
-        }
-
-        await set(boletaEspecificaRef, {
-          nombre: nombre,
-          fecha: new Date().toISOString()
-        });
-
-        mensaje.style.color = "#10b981";
-        mensaje.textContent = `✅ Boleta #${boleta} asignada a ${nombre}`;
-        form.reset();
-      } catch (err) {
-        mensaje.style.color = "#ef4444";
-        mensaje.textContent = "❌ Error al guardar en Firebase.";
-        console.error(err);
-      }
-    });
-
-    btnGanador.addEventListener("click", () => {
-      if (participantesActuales.length === 0) {
-        mensaje.style.color = "#f59e0b";
-        mensaje.textContent = "Aún no hay boletas registradas.";
+      const itemRef = db.ref("boletas/" + boleta);
+      const m = document.getElementById("msg");
+      const ex = await itemRef.get();
+      if (ex.exists()) {
+        m.style.color = "#ef4444";
+        m.textContent = "⚠️ La boleta #" + boleta + " ya está ocupada.";
         return;
       }
-      const indice = Math.floor(Math.random() * participantesActuales.length);
-      const ganador = participantesActuales[indice];
-      mensaje.style.color = "#3b82f6";
-      mensaje.textContent = `🎉 Ganador: ${ganador.nombre} (#${ganador.boleta})`;
-    });
+      await itemRef.set({ nombre, fecha: new Date().toISOString() });
+      m.style.color = "#10b981";
+      m.textContent = "✅ Boleta #" + boleta + " guardada.";
+      e.target.reset();
+    };
+
+    document.getElementById("btnSortear").onclick = () => {
+      if (!listaActual.length) return;
+      const g = listaActual[Math.floor(Math.random() * listaActual.length)];
+      ganadorRef.set(g);
+    };
   </script>
 </body>
 </html>
