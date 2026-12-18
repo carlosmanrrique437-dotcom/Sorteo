@@ -1,411 +1,195 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Gran Sorteo Nissan | Sala en Vivo</title>
+<title>Gran Sorteo Nissan</title>
 
 <style>
-
 :root {
-  --fondo: #080e21;
-  --tarjeta: #15213b;
-  --borde: #30405f;
-  --texto: #f6f8ff;
-  --secundario: #afbdd5;
-  --dorado: #ffd166;
-  --verde: #35dfab;
-  --rosa: #ff4081;
+  --fondo:#080e21;
+  --tarjeta:#15213b;
+  --borde:#30405f;
+  --texto:#f6f8ff;
+  --secundario:#afbdd5;
+  --dorado:#ffd166;
+  --verde:#35dfab;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, Helvetica, sans-serif;
-  color: var(--texto);
-
-  background:
-    radial-gradient(
-      ellipse at top,
-      #283d75,
-      #080e21 70%
-    );
+  margin:0;
+  min-height:100vh;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--texto);
+  background:radial-gradient(
+    ellipse at top,#283d75,#080e21 70%
+  );
 }
 
 .contenedor {
-  max-width: 1050px;
-  margin: auto;
-  padding: 20px 15px 60px;
+  max-width:950px;
+  margin:auto;
+  padding:25px 16px 60px;
 }
 
 header {
-  text-align: center;
-  padding: 30px 0;
-}
-
-.etiqueta {
-  color: var(--dorado);
-  letter-spacing: 3px;
-  font-size: 12px;
-  font-weight: bold;
+  text-align:center;
+  padding:30px 0;
 }
 
 h1 {
-  font-size: clamp(32px, 7vw, 60px);
-  margin: 15px 0;
+  font-size:clamp(32px,7vw,58px);
+  margin:15px 0;
 }
 
-h2 {
-  margin-top: 0;
-}
+h2 { margin-top:0; }
 
 .subtitulo {
-  color: var(--secundario);
-  line-height: 1.6;
+  color:var(--secundario);
+  line-height:1.6;
 }
 
-.estado {
-  display: inline-block;
-  background: #174638;
-  color: var(--verde);
-  padding: 10px 18px;
-  border-radius: 30px;
-  font-size: 13px;
-  font-weight: bold;
+.etiqueta {
+  color:var(--dorado);
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:bold;
 }
 
 .tarjeta {
-  background: rgba(21,33,59,.96);
-  border: 1px solid var(--borde);
-  border-radius: 20px;
-  padding: 24px;
-  margin-bottom: 20px;
+  background:rgba(21,33,59,.96);
+  border:1px solid var(--borde);
+  border-radius:20px;
+  padding:24px;
+  margin-bottom:20px;
 }
 
-.centro {
-  text-align: center;
-}
-
-.oculto {
-  display: none !important;
-}
+.centro { text-align:center; }
 
 input {
-  width: 100%;
-  padding: 16px;
-  border-radius: 12px;
-  border: 1px solid var(--borde);
-  background: #0b1428;
-  color: white;
-  font-size: 16px;
-  margin: 12px 0;
+  width:100%;
+  padding:16px;
+  border-radius:12px;
+  border:1px solid var(--borde);
+  background:#0b1428;
+  color:white;
+  font-size:16px;
+  margin:12px 0;
 }
 
-button,
-.boton {
-  display: inline-block;
-  padding: 15px 20px;
-  border: 0;
-  border-radius: 12px;
-
-  background: linear-gradient(
-    135deg,
-    #ffd166,
-    #ff9e46
-  );
-
-  color: #171717;
-  font-weight: bold;
-  font-size: 15px;
-  cursor: pointer;
-  text-decoration: none;
-  text-align: center;
+button,.boton {
+  display:inline-block;
+  padding:15px 20px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(135deg,#ffd166,#ff9e46);
+  color:#171717;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+  text-decoration:none;
+  text-align:center;
 }
 
 button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
+  opacity:.5;
+  cursor:not-allowed;
 }
 
-.ancho {
-  width: 100%;
+.ancho { width:100%; }
+.oculto { display:none!important; }
+
+.estado {
+  display:inline-block;
+  background:#174638;
+  color:var(--verde);
+  padding:10px 18px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:bold;
 }
 
 .destacado {
-  color: var(--dorado);
-  font-size: clamp(22px,5vw,34px);
-  font-weight: bold;
-  overflow-wrap: anywhere;
+  color:var(--dorado);
+  font-size:clamp(22px,5vw,34px);
+  font-weight:bold;
+  overflow-wrap:anywhere;
 }
 
 .numero {
-  color: var(--verde);
-  font-size: 45px;
-  font-weight: bold;
-}
-
-.resumen {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-}
-
-.resumen .tarjeta {
-  margin-bottom: 20px;
+  color:var(--verde);
+  font-size:45px;
+  font-weight:bold;
 }
 
 .elemento {
-  padding: 14px;
-  border: 1px solid var(--borde);
-  border-radius: 12px;
-  background: #101b32;
-  margin-top: 10px;
-  overflow-wrap: anywhere;
+  padding:14px;
+  border:1px solid var(--borde);
+  border-radius:12px;
+  background:#101b32;
+  margin-top:10px;
+  overflow-wrap:anywhere;
 }
 
 .ganador {
-  color: var(--verde);
-  font-weight: bold;
+  color:var(--verde);
+  font-weight:bold;
 }
 
 .error {
-  color: #ff9292;
-  margin-top: 12px;
+  color:#ff9292;
+  margin-top:12px;
 }
 
-/* SALA DE ESPERA */
-
-.sala {
-  text-align: center;
-  padding: 30px 20px;
+.resumen {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
 }
 
-.sala-icono {
-  font-size: 65px;
-  margin: 20px 0;
-}
-
-.sala-titulo {
-  font-size: clamp(24px,5vw,36px);
-  color: var(--dorado);
-}
-
-.pulso {
-  animation: pulso 2s infinite;
-}
-
-@keyframes pulso {
-  0% { opacity: 1; }
-  50% { opacity: .55; }
-  100% { opacity: 1; }
-}
-
-.lista-personas {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(180px,1fr)
-  );
-  gap: 10px;
-}
-
-.persona {
-  background: #101b32;
-  border: 1px solid var(--borde);
-  padding: 13px;
-  border-radius: 12px;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-.persona.gano {
-  border-color: var(--verde);
-  opacity: .7;
-}
-
-/* RULETA */
-
-.zona-ruleta {
-  text-align: center;
-  padding: 20px 5px;
-}
-
-.ruleta-contenedor {
-  position: relative;
-  width: min(85vw,440px);
-  height: min(85vw,440px);
-  margin: 25px auto;
-}
-
-#ruletaCanvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  border-radius: 50%;
-  filter: drop-shadow(
-    0 0 25px rgba(255,209,102,.25)
-  );
-}
-
-.flecha {
-  position: absolute;
-  top: -18px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
-
-  width: 0;
-  height: 0;
-
-  border-left: 18px solid transparent;
-  border-right: 18px solid transparent;
-  border-top: 38px solid var(--dorado);
-
-  filter: drop-shadow(0 3px 3px #000);
-}
-
-.centro-ruleta {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%,-50%);
-
-  width: 65px;
-  height: 65px;
-  border-radius: 50%;
-  background: var(--dorado);
-  border: 6px solid white;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-size: 28px;
-  z-index: 2;
-  box-shadow: 0 0 15px #0008;
-}
-
-.ruleta-estado {
-  color: var(--dorado);
-  font-size: 20px;
-  font-weight: bold;
-  margin: 20px 0;
-}
-
-.resultado-ganador {
-  background: linear-gradient(
-    135deg,
-    #174638,
-    #12352e
-  );
-
-  border: 2px solid var(--verde);
-  border-radius: 20px;
-  padding: 30px 15px;
-  margin-top: 20px;
-  animation: aparecer .6s ease-out;
-}
-
-@keyframes aparecer {
-  from {
-    opacity: 0;
-    transform: scale(.85);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.resultado-nombre {
-  font-size: clamp(26px,6vw,42px);
-  font-weight: bold;
-  color: var(--dorado);
-  overflow-wrap: anywhere;
-}
-
-.confeti {
-  font-size: 45px;
-  animation: celebrar 1s infinite alternate;
-}
-
-@keyframes celebrar {
-  from { transform: scale(1); }
-  to { transform: scale(1.12); }
-}
+.resumen .tarjeta { margin-bottom:20px; }
 
 .admin {
-  text-align: center;
-  margin-top: 30px;
+  text-align:center;
+  padding:25px;
+  margin-top:25px;
 }
 
-.admin .boton {
-  background: #334765;
-  color: white;
+.admin a {
+  background:#334765;
+  color:white;
 }
 
 footer {
-  text-align: center;
-  color: var(--secundario);
-  font-size: 12px;
-  margin-top: 30px;
+  text-align:center;
+  color:var(--secundario);
+  font-size:12px;
+  margin-top:30px;
 }
 
 @media(max-width:500px) {
-  .tarjeta {
-    padding: 18px;
-  }
-
-  .resumen {
-    gap: 10px;
-  }
-
-  .ruleta-contenedor {
-    width: min(90vw,350px);
-    height: min(90vw,350px);
-  }
+  .resumen { grid-template-columns:1fr 1fr; }
+  .tarjeta { padding:18px; }
 }
-
-@media(prefers-reduced-motion:reduce) {
-  .pulso,
-  .confeti {
-    animation: none;
-  }
-}
-
 </style>
 </head>
 
 <body>
-
 <main class="contenedor">
 
 <header>
-
-  <div class="etiqueta">
-    CELEBRACIÓN ESPECIAL
-  </div>
+  <div class="etiqueta">CELEBRACIÓN ESPECIAL</div>
 
   <h1>🎉 GRAN SORTEO 🎁</h1>
 
   <p class="subtitulo">
-    ¡Bienvenido a nuestra celebración de fin de año Nissan!
+    ¡Bienvenido a nuestra celebración de fin de año!
   </p>
 
-  <span class="estado">
-    🔴 EVENTO EN VIVO
-  </span>
-
+  <span class="estado">🔴 EVENTO EN VIVO</span>
 </header>
-
-<!-- REGISTRO -->
 
 <section class="tarjeta" id="registro">
 
@@ -413,14 +197,11 @@ footer {
 
   <p class="subtitulo">
     Escribe tu nombre y apellido para participar
-    en el gran sorteo Nissan.
+    en el sorteo Nissan.
   </p>
 
   <form id="formRegistro">
-
-    <label for="nombre">
-      Nombre y apellido
-    </label>
+    <label for="nombre">Nombre y apellido</label>
 
     <input
       id="nombre"
@@ -431,30 +212,16 @@ footer {
       required
     >
 
-    <button
-      id="btnRegistro"
-      class="ancho"
-      type="submit"
-    >
+    <button id="btnRegistro" class="ancho" type="submit">
       🎟️ INGRESAR A LA SALA
     </button>
-
   </form>
 
-  <div
-    id="mensajeRegistro"
-    class="error"
-    role="status"
-  ></div>
+  <div id="mensajeRegistro" class="error" role="status"></div>
 
 </section>
 
-<!-- REGISTRO EXITOSO -->
-
-<section
-  class="tarjeta centro oculto"
-  id="registroExitoso"
->
+<section class="tarjeta centro oculto" id="registroExitoso">
 
   <h2>✅ ¡Bienvenido a la sala!</h2>
 
@@ -462,190 +229,53 @@ footer {
     Tu inscripción quedó registrada.
   </p>
 
-  <div
-    class="destacado"
-    id="nombreRegistrado"
-  ></div>
+  <div class="destacado" id="nombreRegistrado"></div>
 
   <p>🍀 ¡Mucha suerte!</p>
 
 </section>
 
-<!-- SALA DE ESPERA -->
-
-<section
-  class="tarjeta sala"
-  id="salaEspera"
->
-
-  <div class="sala-icono pulso">
-    🎉
-  </div>
-
-  <h2 class="sala-titulo">
-    SALA DE ESPERA
-  </h2>
-
-  <p class="subtitulo" id="mensajeSala">
-    ⏳ Esperando que el administrador
-    inicie el sorteo...
-  </p>
-
-  <div class="numero" id="contadorSala">
-    0
-  </div>
-
-  <p class="subtitulo">
-    Participantes registrados
-  </p>
-
-</section>
-
-<!-- RULETA -->
-
-<section
-  class="tarjeta zona-ruleta oculto"
-  id="seccionRuleta"
->
-
-  <h2>🎡 RULETA DE PARTICIPANTES</h2>
-
-  <p class="subtitulo" id="premioRuleta">
-    Preparando premio...
-  </p>
-
-  <div class="ruleta-contenedor">
-
-    <div class="flecha"></div>
-
-    <canvas
-      id="ruletaCanvas"
-      width="600"
-      height="600"
-      aria-label="Ruleta visual de participantes"
-    ></canvas>
-
-    <div class="centro-ruleta">
-      🎁
-    </div>
-
-  </div>
-
-  <div
-    class="ruleta-estado"
-    id="estadoRuleta"
-    role="status"
-  >
-    Preparando ruleta...
-  </div>
-
-  <div
-    id="resultadoRuleta"
-    class="resultado-ganador oculto"
-    aria-live="polite"
-  >
-
-    <div class="confeti">
-      🎉🎊🎉
-    </div>
-
-    <h2>🏆 ¡TENEMOS GANADOR!</h2>
-
-    <div
-      class="resultado-nombre"
-      id="nombreGanadorRuleta"
-    ></div>
-
-    <p id="premioGanadorRuleta"></p>
-
-  </div>
-
-</section>
-
-<!-- RESULTADO EN VIVO -->
-
-<section
-  class="tarjeta centro"
-  id="panelEnVivo"
->
+<section class="tarjeta centro">
 
   <h2>🔴 Sorteo en vivo</h2>
 
-  <p
-    class="subtitulo"
-    id="estadoSorteo"
-  >
+  <p id="estadoSorteo" class="subtitulo">
     Esperando el próximo sorteo...
   </p>
 
-  <div style="font-size:65px">
-    🎁
-  </div>
+  <div style="font-size:70px">🎁</div>
 
-  <div
-    class="destacado"
-    id="premioActual"
-  >
+  <div class="destacado" id="premioActual">
     ¡Prepárate para ganar!
   </div>
 
-  <h2
-    class="ganador"
-    id="ganadorActual"
-  ></h2>
+  <h2 class="ganador" id="ganadorActual"></h2>
 
 </section>
-
-<!-- CONTADORES -->
 
 <section class="resumen">
 
   <div class="tarjeta centro">
-
-    <div
-      class="numero"
-      id="totalParticipantes"
-    >0</div>
-
-    <p class="subtitulo">
-      👥 Participantes
-    </p>
-
+    <div class="numero" id="totalParticipantes">0</div>
+    <p class="subtitulo">👥 Participantes</p>
   </div>
 
   <div class="tarjeta centro">
-
-    <div
-      class="numero"
-      id="totalGanadores"
-    >0</div>
-
-    <p class="subtitulo">
-      🏆 Premios sorteados
-    </p>
-
+    <div class="numero" id="totalGanadores">0</div>
+    <p class="subtitulo">🏆 Premios sorteados</p>
   </div>
 
 </section>
-
-<!-- PARTICIPANTES -->
 
 <section class="tarjeta">
 
   <h2>👥 Personas en la sala</h2>
 
-  <p class="subtitulo">
-    Participantes registrados para el sorteo.
-  </p>
-
-  <div
-    class="lista-personas"
-    id="listaParticipantes"
-  ></div>
+  <div id="listaParticipantes">
+    <p class="subtitulo">Esperando participantes...</p>
+  </div>
 
 </section>
-
-<!-- PREMIOS -->
 
 <section class="tarjeta">
 
@@ -653,17 +283,15 @@ footer {
 
   <div id="listaPremios">
     <p class="subtitulo">
-      Esperando premios...
+      Los premios aparecerán próximamente.
     </p>
   </div>
 
 </section>
 
-<!-- GANADORES -->
-
 <section class="tarjeta">
 
-  <h2>🏆 Historial de ganadores</h2>
+  <h2>🏆 Ganadores</h2>
 
   <div id="listaGanadores">
     <p class="subtitulo">
@@ -673,8 +301,6 @@ footer {
 
 </section>
 
-<!-- ADMINISTRADOR -->
-
 <section class="tarjeta admin">
 
   <h2>🎛️ Organización del evento</h2>
@@ -683,10 +309,7 @@ footer {
     Acceso exclusivo para el administrador.
   </p>
 
-  <a
-    class="boton"
-    href="sorteo.html"
-  >
+  <a class="boton" href="sorteo.html">
     🔐 INGRESAR COMO ADMINISTRADOR
   </a>
 
@@ -720,635 +343,240 @@ import {
 } from
 "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
-// FIREBASE
-
 const firebaseConfig = {
-  apiKey: "AIzaSyBH7jNJB13NOwPLqnPYe68w4Qle-knKhzs",
-  authDomain: "sorteo-f99b5.firebaseapp.com",
-  databaseURL: "https://sorteo-f99b5-default-rtdb.firebaseio.com",
-  projectId: "sorteo-f99b5",
-  storageBucket: "sorteo-f99b5.firebasestorage.app",
-  messagingSenderId: "97226707330",
-  appId: "1:97226707330:web:bf9b206f2ecb45c9703f9b"
+  apiKey:"AIzaSyBH7jNJB13NOwPLqnPYe68w4Qle-knKhzs",
+  authDomain:"sorteo-f99b5.firebaseapp.com",
+  databaseURL:"https://sorteo-f99b5-default-rtdb.firebaseio.com",
+  projectId:"sorteo-f99b5",
+  storageBucket:"sorteo-f99b5.firebasestorage.app",
+  messagingSenderId:"97226707330",
+  appId:"1:97226707330:web:bf9b206f2ecb45c9703f9b"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getDatabase(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
 
-const ruta = "eventoFinDeAno";
+const ruta="eventoFinDeAno";
+const $=id=>document.getElementById(id);
 
-const $ = id => document.getElementById(id);
+let usuario=null;
+let escuchando=false;
+let registrado=false;
 
-let usuario = null;
-let registrado = false;
-let escuchando = false;
-
-let participantes = {};
-let ganadores = {};
-let premios = {};
-
-let animacion = null;
-let animacionFrame = null;
-let rondaActual = null;
-let rotacion = 0;
-
-const colores = [
-  "#ff4081",
-  "#ffd166",
-  "#35dfab",
-  "#5c8dff",
-  "#ae7bff",
-  "#ff914d",
-  "#4dd0e1",
-  "#e57373"
-];
-
-function crearElemento(tag, contenido, clase = "") {
-  const e = document.createElement(tag);
-  e.textContent = contenido;
-
-  if (clase) e.className = clase;
-
+function crearElemento(tag,contenido,clase=""){
+  const e=document.createElement(tag);
+  e.textContent=contenido;
+  if(clase)e.className=clase;
   return e;
 }
 
-function mostrarRegistro(nombre) {
-  registrado = true;
-
+function mostrarRegistro(nombre){
+  registrado=true;
   $("registro").classList.add("oculto");
   $("registroExitoso").classList.remove("oculto");
-
-  $("nombreRegistrado").textContent = nombre;
+  $("nombreRegistrado").textContent=nombre;
 }
 
-function detenerAnimacion() {
-  if (animacionFrame !== null) {
-    cancelAnimationFrame(animacionFrame);
-    animacionFrame = null;
-  }
-
-  animacion = null;
-}
-
-function idsGanadores() {
-  return new Set(
-    Object.values(ganadores)
-      .map(g => g.uid)
-      .filter(Boolean)
-  );
-}
-
-function elegiblesActuales() {
-  const ganaron = idsGanadores();
-
-  return Object.entries(participantes)
-    .filter(([uid]) => !ganaron.has(uid))
-    .map(([uid, p]) => ({
-      uid,
-      nombre: p.nombre || "Participante"
-    }));
-}
-
-// DIBUJAR RULETA
-
-function dibujarRuleta(personas, angulo = 0) {
-  const canvas = $("ruletaCanvas");
-  const ctx = canvas.getContext("2d");
-
-  const w = canvas.width;
-  const h = canvas.height;
-
-  const cx = w / 2;
-  const cy = h / 2;
-  const radio = 285;
-
-  ctx.clearRect(0, 0, w, h);
-
-  if (!personas.length) {
-    ctx.beginPath();
-    ctx.arc(cx, cy, radio, 0, Math.PI * 2);
-    ctx.fillStyle = "#30405f";
-    ctx.fill();
-
-    ctx.fillStyle = "#fff";
-    ctx.font = "bold 25px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText("Esperando participantes", cx, cy);
-
-    return;
-  }
-
-  const total = personas.length;
-  const sector = (Math.PI * 2) / total;
-
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.rotate(angulo);
-
-  personas.forEach((persona, i) => {
-    const inicio = -Math.PI / 2 + i * sector;
-    const fin = inicio + sector;
-
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.arc(0, 0, radio, inicio, fin);
-    ctx.closePath();
-
-    ctx.fillStyle = colores[i % colores.length];
-    ctx.fill();
-
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    ctx.save();
-
-    const medio = inicio + sector / 2;
-
-    ctx.rotate(medio);
-    ctx.translate(radio * .58, 0);
-
-    // Mantener legibles los nombres cuando sea posible
-    if (total <= 24) {
-      const maxLargo = total > 12 ? 11 : 18;
-      const nombre = persona.nombre.length > maxLargo
-        ? persona.nombre.slice(0, maxLargo - 1) + "…"
-        : persona.nombre;
-
-      ctx.rotate(Math.PI / 2);
-
-      ctx.fillStyle = "#101426";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-
-      const tamano = total > 16
-        ? 12
-        : total > 9
-          ? 16
-          : 21;
-
-      ctx.font = `bold ${tamano}px Arial`;
-
-      ctx.fillText(
-        nombre,
-        0,
-        0,
-        Math.max(35, radio * sector * .72)
-      );
-    }
-
-    ctx.restore();
-  });
-
-  ctx.restore();
-
-  ctx.beginPath();
-  ctx.arc(cx, cy, radio, 0, Math.PI * 2);
-  ctx.lineWidth = 9;
-  ctx.strokeStyle = "#ffd166";
-  ctx.stroke();
-}
-
-// ANIMACIÓN SINCRONIZADA
-
-function iniciarRuleta(datos) {
-  detenerAnimacion();
-
-  const personas = Array.isArray(datos.personas)
-    ? datos.personas.filter(
-        p => p && typeof p.nombre === "string"
-      )
-    : [];
-
-  if (!personas.length) {
-    $("estadoRuleta").textContent =
-      "Esperando participantes elegibles...";
-    dibujarRuleta([]);
-    return;
-  }
-
-  const ganadorIndice = personas.findIndex(
-    p => p.uid === datos.ganadorUid
+async function verificarRegistro(){
+  const snap=await get(
+    ref(db,`${ruta}/participantes/${usuario.uid}`)
   );
 
-  if (ganadorIndice < 0) {
-    $("estadoRuleta").textContent =
-      "Esperando la selección del administrador...";
-    dibujarRuleta(personas);
-    return;
-  }
-
-  const duracion = Math.max(
-    3000,
-    Math.min(15000, Number(datos.duracionMs) || 8000)
-  );
-
-  const inicio = Number(datos.inicio);
-  const inicioValido = Number.isFinite(inicio) && inicio > 0
-    ? inicio
-    : Date.now();
-
-  const sector = Math.PI * 2 / personas.length;
-
-  // El centro del sector ganador termina bajo la flecha superior.
-  const anguloFinalNormalizado =
-    -(ganadorIndice + .5) * sector;
-
-  const vueltas = 7 * Math.PI * 2;
-  const destino = vueltas + anguloFinalNormalizado;
-
-  $("estadoRuleta").textContent =
-    "🎡 ¡La ruleta está girando!";
-
-  $("resultadoRuleta").classList.add("oculto");
-
-  function cuadro() {
-    const transcurrido = Math.max(
-      0,
-      Date.now() - inicioValido
-    );
-
-    const progreso = Math.min(
-      1,
-      transcurrido / duracion
-    );
-
-    // Desaceleración suave
-    const avance = 1 - Math.pow(1 - progreso, 4);
-
-    rotacion = destino * avance;
-
-    dibujarRuleta(personas, rotacion);
-
-    if (progreso < 1) {
-      animacionFrame = requestAnimationFrame(cuadro);
-    } else {
-      animacionFrame = null;
-
-      $("estadoRuleta").textContent =
-        "🎉 ¡Tenemos un ganador!";
-
-      $("nombreGanadorRuleta").textContent =
-        personas[ganadorIndice].nombre;
-
-      $("premioGanadorRuleta").textContent =
-        "🎁 " + (datos.premio || "Premio Nissan");
-
-      $("resultadoRuleta").classList.remove("oculto");
-    }
-  }
-
-  cuadro();
-}
-
-// ESTADO DE LA RULETA EN FIREBASE
-
-function actualizarRuleta(datos) {
-  const estado = datos?.estado || "espera";
-
-  if (estado === "espera" || estado === "cerrada") {
-    detenerAnimacion();
-    rondaActual = null;
-
-    $("salaEspera").classList.remove("oculto");
-    $("seccionRuleta").classList.add("oculto");
-    $("resultadoRuleta").classList.add("oculto");
-
-    $("mensajeSala").textContent =
-      estado === "cerrada"
-        ? "🔒 Inscripciones cerradas. Esperando el sorteo..."
-        : "⏳ Esperando que el administrador inicie el sorteo...";
-
-    return;
-  }
-
-  if (estado === "girando" || estado === "resultado") {
-    $("salaEspera").classList.add("oculto");
-    $("seccionRuleta").classList.remove("oculto");
-
-    const identificador = datos.rondaId ||
-      `${datos.inicio}-${datos.ganadorUid}`;
-
-    if (rondaActual !== identificador) {
-      rondaActual = identificador;
-
-      iniciarRuleta({
-        ...datos,
-        inicio: estado === "resultado"
-          ? Date.now() - (Number(datos.duracionMs) || 8000)
-          : datos.inicio
-      });
-    }
-
-    if (estado === "resultado") {
-      detenerAnimacion();
-
-      const personas = Array.isArray(datos.personas)
-        ? datos.personas
-        : [];
-
-      const indice = personas.findIndex(
-        p => p.uid === datos.ganadorUid
-      );
-
-      if (indice >= 0) {
-        const sector = Math.PI * 2 / personas.length;
-
-        dibujarRuleta(
-          personas,
-          -(indice + .5) * sector
-        );
-
-        $("nombreGanadorRuleta").textContent =
-          personas[indice].nombre;
-
-        $("premioGanadorRuleta").textContent =
-          "🎁 " + (datos.premio || "Premio Nissan");
-
-        $("estadoRuleta").textContent =
-          "🎉 ¡Tenemos un ganador!";
-
-        $("resultadoRuleta").classList.remove("oculto");
-      }
-    }
-  }
-}
-
-// REGISTRO
-
-async function verificarRegistro() {
-  if (!usuario) return;
-
-  const snap = await get(
-    ref(db, `${ruta}/participantes/${usuario.uid}`)
-  );
-
-  if (snap.exists()) {
+  if(snap.exists()){
     mostrarRegistro(snap.val().nombre);
   }
 }
 
-onAuthStateChanged(auth, async user => {
-  try {
-    if (!user) {
+onAuthStateChanged(auth,async user=>{
+  try{
+    if(!user){
       await signInAnonymously(auth);
       return;
     }
 
-    usuario = user;
+    usuario=user;
 
-    if (user.isAnonymous) {
+    if(user.isAnonymous){
       await verificarRegistro();
-    } else {
-      $("btnRegistro").disabled = true;
-      $("mensajeRegistro").textContent =
+    }else{
+      $("mensajeRegistro").textContent=
         "Hay una sesión de administrador activa. " +
         "Cierra esa sesión para registrar un participante.";
+      $("btnRegistro").disabled=true;
     }
 
-    if (!escuchando) {
-      escuchando = true;
+    if(!escuchando){
       escucharDatos();
+      escuchando=true;
     }
 
-  } catch (error) {
-    $("mensajeRegistro").textContent =
-      error.message || "No fue posible conectar con Firebase.";
+  }catch(error){
+    $("mensajeRegistro").textContent=error.message;
   }
 });
 
-$("formRegistro").addEventListener("submit", async e => {
+$("formRegistro").addEventListener("submit",async e=>{
   e.preventDefault();
 
-  if (!usuario || !usuario.isAnonymous || registrado) return;
+  if(!usuario || !usuario.isAnonymous || registrado)return;
 
-  const nombre = $("nombre").value
+  const nombre=$("nombre").value
     .trim()
-    .replace(/\s+/g, " ");
+    .replace(/\s+/g," ");
 
-  if (nombre.length < 3 || nombre.length > 60) {
-    $("mensajeRegistro").textContent =
+  if(nombre.length<3 || nombre.length>60){
+    $("mensajeRegistro").textContent=
       "Ingresa un nombre de 3 a 60 caracteres.";
     return;
   }
 
-  const boton = $("btnRegistro");
-  boton.disabled = true;
+  const boton=$("btnRegistro");
+  boton.disabled=true;
 
-  try {
-    const referencia = ref(
-      db,
-      `${ruta}/participantes/${usuario.uid}`
+  try{
+    const referencia=ref(
+      db,`${ruta}/participantes/${usuario.uid}`
     );
 
-    const anterior = await get(referencia);
+    const anterior=await get(referencia);
 
-    if (anterior.exists()) {
+    if(anterior.exists()){
       mostrarRegistro(anterior.val().nombre);
       return;
     }
 
-    await set(referencia, {
+    await set(referencia,{
       nombre,
-      ganador: false,
-      fecha: serverTimestamp()
+      ganador:false,
+      fecha:serverTimestamp()
     });
 
     mostrarRegistro(nombre);
 
-  } catch (error) {
-    $("mensajeRegistro").textContent =
-      error.message || "No fue posible registrar el participante.";
-  } finally {
-    boton.disabled = registrado;
+  }catch(error){
+    $("mensajeRegistro").textContent=error.message;
+  }finally{
+    boton.disabled=false;
   }
 });
 
-// DATOS EN TIEMPO REAL
-
-function escucharDatos() {
-
-  // PARTICIPANTES
+function escucharDatos(){
 
   onValue(
-    ref(db, `${ruta}/participantes`),
-    snap => {
-      participantes = snap.val() || {};
+    ref(db,`${ruta}/participantes`),
+    snap=>{
+      const datos=snap.val()||{};
+      const personas=Object.values(datos);
 
-      const personas = Object.entries(participantes);
+      $("totalParticipantes").textContent=personas.length;
 
-      $("totalParticipantes").textContent =
-        personas.length;
-
-      $("contadorSala").textContent =
-        personas.length;
-
-      const lista = $("listaParticipantes");
+      const lista=$("listaParticipantes");
       lista.replaceChildren();
 
-      const ganaron = idsGanadores();
-
-      if (!personas.length) {
+      if(!personas.length){
         lista.appendChild(
-          crearElemento(
-            "p",
-            "Todavía no hay participantes.",
-            "subtitulo"
-          )
+          crearElemento("p","Todavía no hay participantes.")
         );
         return;
       }
 
       personas
-        .sort((a, b) =>
-          (a[1].nombre || "").localeCompare(
-            b[1].nombre || ""
-          )
+        .sort((a,b)=>
+          (a.nombre||"").localeCompare(b.nombre||"")
         )
-        .forEach(([uid, persona]) => {
-          const gano = ganaron.has(uid);
-
+        .forEach(p=>{
           lista.appendChild(
             crearElemento(
               "div",
-              (gano ? "🏆 " : "🎟️ ") +
-                (persona.nombre || "Participante"),
-              "persona" + (gano ? " gano" : "")
+              "🎟️ "+(p.nombre||"Participante"),
+              "elemento"
             )
           );
         });
     },
-    error => console.error("Participantes:", error)
+    error=>console.error("Participantes:",error)
   );
 
-  // PREMIOS
-
   onValue(
-    ref(db, `${ruta}/premios`),
-    snap => {
-      premios = snap.val() || {};
-
-      const lista = $("listaPremios");
+    ref(db,`${ruta}/premios`),
+    snap=>{
+      const lista=$("listaPremios");
       lista.replaceChildren();
 
-      const elementos = Object.entries(premios)
-        .sort(([a], [b]) => a.localeCompare(b));
+      const premios=Object.values(snap.val()||{});
 
-      if (!elementos.length) {
+      if(!premios.length){
         lista.appendChild(
           crearElemento(
             "p",
-            "Los premios aparecerán próximamente.",
-            "subtitulo"
+            "Los premios se publicarán próximamente."
           )
         );
         return;
       }
 
-      elementos.forEach(([, premio]) => {
+      premios.forEach(p=>{
         lista.appendChild(
           crearElemento(
             "div",
-            "🎁 " +
-              (premio.nombre || "Premio Nissan") +
-              (premio.sorteado
-                ? " ✅ Sorteado"
-                : " ⏳ Pendiente"),
+            "🎁 "+p.nombre+
+            (p.sorteado?" ✅ Sorteado":" ⏳ Pendiente"),
             "elemento"
           )
         );
       });
     },
-    error => console.error("Premios:", error)
+    error=>console.error("Premios:",error)
   );
 
-  // GANADORES
-
   onValue(
-    ref(db, `${ruta}/ganadores`),
-    snap => {
-      ganadores = snap.val() || {};
-
-      const lista = $("listaGanadores");
+    ref(db,`${ruta}/ganadores`),
+    snap=>{
+      const lista=$("listaGanadores");
       lista.replaceChildren();
 
-      const resultados = Object.values(ganadores)
-        .sort((a, b) =>
-          (b.fecha || 0) - (a.fecha || 0)
-        );
+      const ganadores=Object.values(snap.val()||{})
+        .sort((a,b)=>(b.fecha||0)-(a.fecha||0));
 
-      $("totalGanadores").textContent =
-        resultados.length;
+      $("totalGanadores").textContent=ganadores.length;
 
-      if (!resultados.length) {
-        $("estadoSorteo").textContent =
+      if(!ganadores.length){
+        $("estadoSorteo").textContent=
           "Esperando el próximo sorteo...";
-
-        $("premioActual").textContent =
+        $("premioActual").textContent=
           "¡Prepárate para ganar!";
-
-        $("ganadorActual").textContent = "";
+        $("ganadorActual").textContent="";
 
         lista.appendChild(
-          crearElemento(
-            "p",
-            "Todavía no hay ganadores.",
-            "subtitulo"
-          )
+          crearElemento("p","Todavía no hay ganadores.")
         );
         return;
       }
 
-      const ultimo = resultados[0];
+      const ultimo=ganadores[0];
 
-      $("estadoSorteo").textContent =
+      $("estadoSorteo").textContent=
         "🎉 ¡Tenemos un ganador!";
 
-      $("premioActual").textContent =
-        ultimo.premio || "Premio Nissan";
+      $("premioActual").textContent=ultimo.premio||"Premio";
 
-      $("ganadorActual").textContent =
-        "🏆 " + (ultimo.nombre || "Ganador");
+      $("ganadorActual").textContent=
+        "🏆 "+(ultimo.nombre||"Ganador");
 
-      resultados.forEach(g => {
+      ganadores.forEach(g=>{
         lista.appendChild(
           crearElemento(
             "div",
-            "🏆 " + (g.nombre || "Ganador") +
-              " | 🎁 " + (g.premio || "Premio"),
+            "🏆 "+g.nombre+" | 🎁 "+g.premio,
             "elemento"
           )
         );
       });
-
-      // Actualizar insignias de participantes
-      const ids = idsGanadores();
-
-      document.querySelectorAll(
-        "#listaParticipantes .persona"
-      ).forEach(() => {});
-
-      // El siguiente evento de participantes
-      // actualizará también la lista.
     },
-    error => console.error("Ganadores:", error)
-  );
-
-  // RULETA CONTROLADA POR EL ADMINISTRADOR
-
-  onValue(
-    ref(db, `${ruta}/ruleta`),
-    snap => {
-      actualizarRuleta(snap.val() || {});
-    },
-    error => console.error("Ruleta:", error)
+    error=>console.error("Ganadores:",error)
   );
 }
-
-// Dibujar ruleta inicialmente vacía
-dibujarRuleta([]);
-
 </script>
 
 </body>
