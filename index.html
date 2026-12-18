@@ -1,339 +1,188 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Sorteo Fin de Año - En Vivo</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-light: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --accent: #8b5cf6;
-    }
-
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      margin: 0;
-      padding: 16px;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 960px;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--card-light);
-    }
-
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .live-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--warning);
-      display: inline-block;
-    }
-    .live-dot.ok { background: var(--success); box-shadow: 0 0 8px var(--success); }
-
-    .btn-ghost {
-      background: transparent;
-      border: 1px solid var(--card-light);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      width: auto;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-      border: 1px solid rgba(255,255,255,0.06);
-    }
-
-    h1, h2, h3 { margin-top: 0; }
-
-    input, select {
-      width: 100%;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid var(--card-light);
-      background: #0b1120;
-      color: var(--text);
-      font-size: 16px;
-      margin-bottom: 12px;
-    }
-
-    button {
-      width: 100%;
-      padding: 14px 18px;
-      border: none;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: white;
-      background: var(--primary);
-      cursor: pointer;
-      transition: transform 0.08s ease, opacity 0.15s;
-    }
-    button:active { transform: scale(0.97); }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 14px; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; }
+    .app { width: 100%; max-width: 880px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid #334155; }
+    .brand { font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; display: inline-block; }
+    .dot.ok { background: #10b981; box-shadow: 0 0 8px #10b981; }
+    .card { background: #1e293b; border-radius: 16px; padding: 16px; margin-bottom: 14px; border: 1px solid #334155; }
+    h2, h3 { margin: 0 0 10px 0; }
+    input, select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #475569; background: #0b1120; color: #f8fafc; font-size: 16px; margin-bottom: 10px; }
+    button { width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; color: #fff; background: #3b82f6; cursor: pointer; }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    .btn-success { background: var(--success); }
-    .btn-warning { background: var(--warning); color: #111827; }
-    .btn-danger { background: var(--danger); }
-    .btn-accent { background: var(--accent); }
-
-    .hidden { display: none !important; }
-
-    .stage-badge {
-      display: inline-block;
-      background: rgba(139, 92, 246, 0.2);
-      color: #c4b5fd;
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .prize-banner {
-      text-align: center;
-      padding: 18px 12px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #1e1b4b, #312e81);
-      margin-bottom: 16px;
-      border: 1px solid #4338ca;
-    }
-    .prize-banner h2 {
-      margin: 4px 0 0 0;
-      font-size: clamp(1.4rem, 4vw, 2.2rem);
-      color: #fde047;
-    }
-
-    /* Botón de reflejos */
-    .tap-btn {
-      height: 150px;
-      font-size: 1.6rem;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #10b981, #059669);
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
-      animation: pulse 1s infinite alternate;
-    }
-
-    @keyframes pulse {
-      from { transform: scale(1); }
-      to { transform: scale(1.02); }
-    }
-
-    /* Botones tipo Kahoot */
-    .kahoot-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .k-opt {
-      padding: 18px 12px;
-      font-size: 1rem;
-      border-radius: 14px;
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      word-break: break-word;
-    }
-    .k-0 { background: #e11d48; }
-    .k-1 { background: #2563eb; }
-    .k-2 { background: #d97706; }
-    .k-3 { background: #16a34a; }
-
-    .winner-reveal {
-      text-align: center;
-      padding: 24px 16px;
-      background: linear-gradient(135deg, #065f46, #047857);
-      border-radius: 16px;
-      border: 2px solid #34d399;
-      margin: 12px 0;
-    }
-    .winner-reveal .crown { font-size: 2.6rem; }
-    .winner-reveal .w-name { font-size: clamp(1.6rem, 5vw, 2.5rem); font-weight: 900; margin: 6px 0; }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .chip {
-      background: var(--card-light);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-    .chip.won {
-      background: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
-      border: 1px solid #059669;
-    }
-
-    .history-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      max-height: 280px;
-      overflow-y: auto;
-    }
-    .history-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-      font-size: 0.92rem;
-    }
-
-    /* Panel Admin */
-    .admin-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    @media (min-width: 768px) {
-      .admin-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-    .admin-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .small-note {
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 6px;
-    }
+    .ghost { background: #334155; color: #e2e8f0; padding: 7px 14px; font-size: 0.85rem; width: auto; }
+    .b-ok { background: #10b981; }
+    .b-warn { background: #f59e0b; color: #111827; }
+    .b-err { background: #ef4444; }
+    .b-acc { background: #8b5cf6; }
+    .hide { display: none !important; }
+    .note { color: #94a3b8; font-size: 0.85rem; display: block; margin-bottom: 8px; }
+    .banner { text-align: center; padding: 14px 10px; border-radius: 12px; background: #312e81; margin-bottom: 12px; border: 1px solid #4f46e5; }
+    .banner h2 { margin: 4px 0 0; color: #fde047; font-size: 1.5rem; }
+    .tap-btn { height: 130px; font-size: 1.5rem; border-radius: 16px; background: #10b981; }
+    .k-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .k-0 { background: #e11d48; } .k-1 { background: #2563eb; } .k-2 { background: #d97706; } .k-3 { background: #16a34a; }
+    .win-box { text-align: center; padding: 18px; background: #065f46; border-radius: 14px; border: 2px solid #34d399; }
+    .w-name { font-size: 1.8rem; font-weight: 900; margin: 6px 0; }
+    .grid2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 768px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { background: #334155; padding: 5px 10px; border-radius: 99px; font-size: 0.82rem; }
+    .chip.won { background: #064e3b; color: #6ee7b7; border: 1px solid #10b981; }
+    ul { list-style: none; padding: 0; margin: 0; max-height: 220px; overflow-y: auto; }
+    li { display: flex; justify-content: space-between; padding: 8px 4px; border-bottom: 1px solid #334155; font-size: 0.88rem; }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
-      <div class="brand">
-        <span id="dot" class="live-dot"></span>
-        <span>🎉 Fin de Año (<span id="countPlayers">0</span> en sala)</span>
-      </div>
-      <button id="btnToggleAdmin" class="btn-ghost" type="button">⚙️ Admin</button>
+      <div class="brand"><span id="dot" class="dot"></span><span>🎉 Sala (<span id="cPlayers">0</span>)</span></div>
+      <button id="bAdmin" class="ghost" type="button">⚙️ Admin</button>
     </header>
 
-    <!-- 1. REGISTRO DEL JUGADOR EN EL CELULAR -->
-    <section id="viewJoin" class="card">
-      <h2>¡Únete a los 20 Sorteos! 🎁</h2>
-      <p class="small-note">Ingresa tu nombre para participar desde tu mesa en las rifas y retos rápidos en vivo.</p>
-      <form id="formJoin">
-        <input type="text" id="inputPlayerName" placeholder="Tu nombre y apellido" maxlength="32" required />
-        <button type="submit" class="btn-success">Entrar a la sala en vivo</button>
-      </form>
+    <section id="vPin" class="card hide" style="border: 2px solid #8b5cf6;">
+      <h3>🔐 Acceso Organizador</h3>
+      <span class="note">Ingresa el PIN de administrador (2026)</span>
+      <div class="row2">
+        <input id="inPin" type="password" inputmode="numeric" placeholder="PIN: 2026" style="margin:0;">
+        <button id="bCheckPin" type="button" class="b-acc">Abrir Panel</button>
+      </div>
+      <span id="pinErr" class="note" style="color:#ef4444;margin:6px 0 0;"></span>
     </section>
 
-    <!-- 2. PANTALLA EN VIVO PARA TODOS LOS CELULARES -->
-    <section id="viewStage" class="card hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <span class="stage-badge" id="playerGreeting">Jugador</span>
-        <span class="small-note" id="prizeProgress">Premio 1 de 20</span>
+    <section id="vAdmin" class="card hide" style="border: 2px solid #8b5cf6;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;">🎛️ Panel Anfitrión</h2>
+        <button id="bClose" class="ghost" type="button">Cerrar</button>
       </div>
-
-      <div class="prize-banner">
-        <div class="small-note" style="color:#c7d2fe;">EN JUEGO AHORA:</div>
-        <h2 id="livePrizeTitle">Esperando al anfitrión...</h2>
-      </div>
-
-      <!-- Estado: Lobby / Espera -->
-      <div id="stateLobby" style="text-align:center; padding: 14px 0;">
-        <p style="font-size:1.1rem; margin:0;">👀 Mira tu pantalla... el próximo sorteo o reto aparecerá aquí automáticamente.</p>
-      </div>
-
-      <!-- Estado: Rifa girando -->
-      <div id="stateSpinning" class="hidden" style="text-align:center; padding: 18px 0;">
-        <div style="font-size:0.95rem; color:var(--muted);">Sorteando entre los conectados...</div>
-        <div id="rouletteName" style="font-size:2rem; font-weight:900; color:#38bdf8; margin-top:8px;">🎲 Girando...</div>
-      </div>
-
-      <!-- Estado: Reto Relámpago (Dedos Rápidos) -->
-      <div id="stateReflexWait" class="hidden" style="text-align:center; padding: 20px 0;">
-        <h3 style="color:#fde047; margin-bottom:6px;">⚡ ¡PREPÁRATE!</h3>
-        <p style="margin:0;">Cuando aparezca el botón verde, tócalo antes que todos en la mesa.</p>
-      </div>
-
-      <div id="stateReflexGo" class="hidden">
-        <button id="btnFastTap" type="button" class="tap-btn">¡TOCA YA! 🚀</button>
-      </div>
-
-      <!-- Estado: Trivia tipo Kahoot -->
-      <div id="stateTrivia" class="hidden">
-        <h3 id="triviaQuestionText" style="text-align:center; margin-bottom:12px;">¿Pregunta?</h3>
-        <div id="triviaOptionsBox" class="kahoot-grid"></div>
-        <p id="triviaFeedback" class="small-note" style="text-align:center; margin-top:10px;"></p>
-      </div>
-
-      <!-- Estado: Ganador anunciado -->
-      <div id="stateWinner" class="hidden">
-        <div class="winner-reveal">
-          <div class="crown">🏆</div>
-          <div style="font-size:0.9rem; opacity:0.9;">¡GANADOR/A!</div>
-          <div class="w-name" id="winnerNameText">Nombre</div>
-          <div id="winnerMethodText" style="font-size:0.9rem; opacity:0.9;">Premio adjudicado</div>
+      <div class="grid2">
+        <div>
+          <span class="note">1. Elige o renombra el premio (1 al 20):</span>
+          <select id="selPrize"></select>
+          <input id="inPrize" placeholder="Nombre del premio (ej. Bono / AirPods)">
+          <button id="bSaveP" type="button" class="ghost" style="width:100%;margin-bottom:10px;">💾 Guardar nombre</button>
+          <label style="display:flex;gap:8px;align-items:center;font-size:0.88rem;margin-bottom:12px;">
+            <input type="checkbox" id="chkEx" checked style="width:auto;margin:0;"> Excluir a quienes ya ganaron
+          </label>
+          <div class="row2">
+            <button id="bRaffle" type="button">🎲 Rifa Azar</button>
+            <button id="bReflex" type="button" class="b-warn">⚡ Dedo Rápido</button>
+          </div>
+          <button id="bLobby" type="button" class="ghost" style="width:100%;">⏸️ Pantallas en espera</button>
+        </div>
+        <div>
+          <span class="note">2. Pregunta tipo Kahoot (gana 1° en acertar):</span>
+          <input id="qT" placeholder="Escribe la pregunta...">
+          <div class="row2">
+            <input id="q0" placeholder="Roja (A)" style="margin:0;">
+            <input id="q1" placeholder="Azul (B)" style="margin:0;">
+          </div>
+          <div class="row2">
+            <input id="q2" placeholder="Amarilla (C)" style="margin:0;">
+            <input id="q3" placeholder="Verde (D)" style="margin:0;">
+          </div>
+          <select id="qAns">
+            <option value="0">Correcta: Roja (A)</option>
+            <option value="1">Correcta: Azul (B)</option>
+            <option value="2">Correcta: Amarilla (C)</option>
+            <option value="3">Correcta: Verde (D)</option>
+          </select>
+          <button id="bTrivia" type="button" class="b-acc">🧠 Lanzar Trivia</button>
+          <button id="bReset" type="button" class="b-err" style="margin-top:10px;">🗑️ Reiniciar evento</button>
         </div>
       </div>
     </section>
 
-    <!-- 3. PANEL DE ADMINISTRADOR (PROTEGIDO CON PIN) -->
-    <section id="viewAdmin" class="card hidden" style="border: 2px solid var(--accent);">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h2 style="margin:0;">🎛️ Consola del Anfitrión</h2>
-        <button id="btnCloseAdmin" class="btn-ghost" type="button">Cerrar panel</button>
-      </div>
+    <section id="vJoin" class="card">
+      <h2>¡Únete a los 20 Sorteos! 🎁</h2>
+      <span class="note">Escribe tu nombre para participar en vivo desde tu mesa.</span>
+      <form id="fJoin">
+        <input id="inName" placeholder="Tu nombre y apellido" maxlength="30" required>
+        <button type="submit" class="b-ok">Entrar a la sala</button>
+      </form>
+    </section>
 
-      <div class="admin-grid">
-        <!-- Columna 1: Seleccionar Premio y Modo -->
-        <div>
-          <label class="small-note">1. Selecciona o edita el premio actual (1 al 20):</label>
-          <select id="selectPrize"></select>
+    <section id="vStage" class="card hide">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.85rem;">
+        <strong id="pHello" style="color:#c4b5fd;">Jugador</strong>
+        <span id="pProg" style="color:#94a3b8;">Premio 1 de 20</span>
+      </div>
+      <div class="banner">
+        <div style="font-size:0.78rem;color:#c7d2fe;">EN JUEGO AHORA:</div>
+        <h2 id="liveTitle">Esperando al anfitrión...</h2>
+      </div>
+      <div id="stLobby" style="text-align:center;padding:10px 0;">👀 Atento a tu celular... aquí saldrá el sorteo o reto.</div>
+      <div id="stSpin" class="hide" style="text-align:center;padding:14px 0;">
+        <span class="note">Sorteando en vivo...</span>
+        <div id="rName" style="font-size:1.7rem;font-weight:900;color:#38bdf8;">🎲 Girando...</div>
+      </div>
+      <div id="stWait" class="hide" style="text-align:center;padding:16px 0;">
+        <h3 style="color:#fde047;">⚡ ¡PREPÁRATE!</h3>
+        <span>Toca el botón verde apenas aparezca.</span>
+      </div>
+      <div id="stGo" class="hide"><button id="bTap" type="button" class="tap-btn">¡TOCA YA! 🚀</button></div>
+      <div id="stTrivia" class="hide">
+        <h3 id="tQ" style="text-align:center;"></h3>
+        <div id="tOpts" class="k-grid"></div>
+        <span id="tMsg" class="note" style="text-align:center;margin-top:8px;"></span>
+      </div>
+      <div id="stWin" class="hide">
+        <div class="win-box">
+          <div style="font-size:2rem;">🏆</div>
+          <div class="w-name" id="wName"></div>
+          <div id="wDesc" style="font-size:0.9rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h3>🏅 Ganadores (<span id="cWon">0</span>/20)</h3>
+        <ul id="listWon"></ul>
+      </section>
+      <section class="card">
+        <h3>👥 Conectados en la mesa</h3>
+        <div id="boxChips" class="chips"></div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module">
+    const PIN = "2026";
+    const $ = (id) => document.getElementById(id);
+
+    $("bAdmin").onclick = () => {
+      if (!$("vAdmin").classList.contains("hide")) { $("vAdmin").classList.add("hide"); return; }
+      $("vPin").classList.toggle("hide");
+      $("pinErr").textContent = "";
+      $("inPin").focus();
+    };
+    $("bClose").onclick = () => $("vAdmin").classList.add("hide");
+
+    const base = ["https://www", "gstatic", "com"].join(".") + "/firebasejs/11.1.0";
+    const { initializeApp } = await import(base + "/firebase-app.js");
+    const { getDatabase, ref, set, update, push, get, onValue, runTransaction, remove } = await import(base + "/firebase-database.js");
+
+    const app = initializeApp({
+      apiKey: "AIzaSyBH7JNJBi3NOwPLqnPye6Bw4Qle-knKhzs",
+      authDomain: "sorteo-f99b5.firebaseapp.com",
+      databaseURL: "https://sorteo-f99b5-default-rtdb.firebaseio.com",
+      projectId: "sorteo-f99b5",
+      storageBucket: "sorteo-f99b5.firebasestorage.app",
+      messagingSenderId: "97226707330",
+      appId: "1:97226707330:web:bf9b206f2ecb45c9703f9b"
+    });
+
+    const db = getDatabase(app);
+    const rootR = ref(db, "eventoFinDeAno");
+    const prizesR = ref(db, "eventoFinDeAno/premios");
+    const stateR = ref(db, "eventoFinDeAno/estado");
+
