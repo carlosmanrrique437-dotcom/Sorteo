@@ -1,545 +1,583 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gran Sorteo de Fin de Año</title>
-  <style>
-    :root {
-      --fondo: #080e21;
-      --tarjeta: #15213b;
-      --borde: #2c3b59;
-      --texto: #f6f8ff;
-      --secundario: #afbdd5;
-      --dorado: #ffd166;
-      --verde: #35dfab;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gran Sorteo Nissan</title>
 
-    * { box-sizing: border-box; }
+<style>
+:root {
+  --fondo:#080e21;
+  --tarjeta:#15213b;
+  --borde:#30405f;
+  --texto:#f6f8ff;
+  --secundario:#afbdd5;
+  --dorado:#ffd166;
+  --verde:#35dfab;
+}
 
-    body {
-      margin: 0;
-      background: radial-gradient(ellipse at top, #233d70, var(--fondo) 65%);
-      color: var(--texto);
-      font-family: Arial, Helvetica, sans-serif;
-      min-height: 100vh;
-    }
+* { box-sizing:border-box; }
 
-    .contenedor {
-      max-width: 800px;
-      margin: auto;
-      padding: 24px 16px 60px;
-    }
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--texto);
+  background:radial-gradient(
+    ellipse at top,#283d75,#080e21 70%
+  );
+}
 
-    header {
-      text-align: center;
-      padding: 30px 0;
-    }
+.contenedor {
+  max-width:950px;
+  margin:auto;
+  padding:25px 16px 60px;
+}
 
-    .etiqueta {
-      color: var(--dorado);
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 3px;
-    }
+header {
+  text-align:center;
+  padding:30px 0;
+}
 
-    h1 {
-      font-size: clamp(32px, 8vw, 56px);
-      margin: 15px 0;
-    }
+h1 {
+  font-size:clamp(32px,7vw,58px);
+  margin:15px 0;
+}
 
-    header p, .ayuda {
-      color: var(--secundario);
-      line-height: 1.6;
-    }
+h2 { margin-top:0; }
 
-    .tarjeta {
-      background: rgba(21, 33, 59, .95);
-      border: 1px solid var(--borde);
-      border-radius: 20px;
-      padding: 24px;
-      margin-bottom: 20px;
-    }
+.subtitulo {
+  color:var(--secundario);
+  line-height:1.6;
+}
 
-    h2 {
-      font-size: 20px;
-      margin-top: 0;
-    }
+.etiqueta {
+  color:var(--dorado);
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:bold;
+}
 
-    input {
-      width: 100%;
-      padding: 16px;
-      border-radius: 12px;
-      border: 1px solid var(--borde);
-      background: #0b1428;
-      color: white;
-      font-size: 16px;
-      margin: 10px 0;
-    }
+.tarjeta {
+  background:rgba(21,33,59,.96);
+  border:1px solid var(--borde);
+  border-radius:20px;
+  padding:24px;
+  margin-bottom:20px;
+}
 
-    button {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #ffd166, #ff9e46);
-      color: #171717;
-      font-weight: bold;
-      font-size: 16px;
-      cursor: pointer;
-    }
+.centro { text-align:center; }
 
-    button:disabled {
-      opacity: .5;
-      cursor: not-allowed;
-    }
+input {
+  width:100%;
+  padding:16px;
+  border-radius:12px;
+  border:1px solid var(--borde);
+  background:#0b1428;
+  color:white;
+  font-size:16px;
+  margin:12px 0;
+}
 
-    .centro { text-align: center; }
+button,.boton {
+  display:inline-block;
+  padding:15px 20px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(135deg,#ffd166,#ff9e46);
+  color:#171717;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+  text-decoration:none;
+  text-align:center;
+}
 
-    .numero {
-      font-size: 42px;
-      color: var(--verde);
-      font-weight: bold;
-    }
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
 
-    .estado {
-      display: inline-block;
-      background: #183e39;
-      color: var(--verde);
-      padding: 8px 15px;
-      border-radius: 30px;
-      font-size: 12px;
-      font-weight: bold;
-    }
+.ancho { width:100%; }
+.oculto { display:none!important; }
 
-    .premio {
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-      padding: 15px;
-      margin-top: 12px;
-      background: #101b32;
-    }
+.estado {
+  display:inline-block;
+  background:#174638;
+  color:var(--verde);
+  padding:10px 18px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:bold;
+}
 
-    .premio strong {
-      color: var(--dorado);
-    }
+.destacado {
+  color:var(--dorado);
+  font-size:clamp(22px,5vw,34px);
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
 
-    .ganador {
-      color: var(--verde);
-      font-weight: bold;
-      margin-top: 8px;
-    }
+.numero {
+  color:var(--verde);
+  font-size:45px;
+  font-weight:bold;
+}
 
-    .oculto { display: none; }
+.elemento {
+  padding:14px;
+  border:1px solid var(--borde);
+  border-radius:12px;
+  background:#101b32;
+  margin-top:10px;
+  overflow-wrap:anywhere;
+}
 
-    .mensaje {
-      margin-top: 12px;
-      font-size: 14px;
-      line-height: 1.5;
-    }
+.ganador {
+  color:var(--verde);
+  font-weight:bold;
+}
 
-    .error { color: #ff9393; }
-    .exito { color: var(--verde); }
+.error {
+  color:#ff9292;
+  margin-top:12px;
+}
 
-    .destacado {
-      font-size: 26px;
-      color: var(--dorado);
-      font-weight: bold;
-      margin: 15px 0;
-      overflow-wrap: anywhere;
-    }
+.resumen {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
 
-    .resumen {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
+.resumen .tarjeta { margin-bottom:20px; }
 
-    .resumen .tarjeta { margin: 0; }
+.admin {
+  text-align:center;
+  padding:25px;
+  margin-top:25px;
+}
 
-    footer {
-      text-align: center;
-      color: var(--secundario);
-      font-size: 12px;
-      margin-top: 30px;
-    }
-  </style>
+.admin a {
+  background:#334765;
+  color:white;
+}
+
+footer {
+  text-align:center;
+  color:var(--secundario);
+  font-size:12px;
+  margin-top:30px;
+}
+
+@media(max-width:500px) {
+  .resumen { grid-template-columns:1fr 1fr; }
+  .tarjeta { padding:18px; }
+}
+</style>
 </head>
 
 <body>
-  <main class="contenedor">
+<main class="contenedor">
 
-    <header>
-      <div class="etiqueta">CELEBRACIÓN ESPECIAL</div>
-      <h1>🎉 GRAN SORTEO 🎁</h1>
-      <p>¡Bienvenido a nuestra celebración de fin de año!</p>
-      <span class="estado">🔴 EVENTO EN VIVO</span>
-    </header>
+<header>
+  <div class="etiqueta">CELEBRACIÓN ESPECIAL</div>
 
-    <section class="tarjeta" id="registro">
-      <h2>🎟️ Inscríbete para participar</h2>
-      <p class="ayuda">
-        Ingresa tu nombre y apellido para entrar al sorteo.
-        Solo necesitas registrarte una vez.
-      </p>
+  <h1>🎉 GRAN SORTEO 🎁</h1>
 
-      <form id="formRegistro">
-        <label for="nombre">Nombre y apellido</label>
-        <input
-          id="nombre"
-          type="text"
-          placeholder="Ejemplo: Carlos Manrique"
-          minlength="3"
-          maxlength="60"
-          autocomplete="name"
-          required
-        >
-        <button type="submit" id="btnRegistro">
-          🎟️ PARTICIPAR EN EL SORTEO
-        </button>
-      </form>
+  <p class="subtitulo">
+    ¡Bienvenido a nuestra celebración de fin de año!
+  </p>
 
-      <div id="mensajeRegistro" class="mensaje" role="status"></div>
-    </section>
+  <span class="estado">🔴 EVENTO EN VIVO</span>
+</header>
 
-    <section class="tarjeta centro oculto" id="registroExitoso">
-      <h2>✅ ¡Ya estás participando!</h2>
-      <p class="ayuda">Tu inscripción quedó registrada.</p>
-      <div class="destacado" id="nombreRegistrado"></div>
-      <p>¡Mucha suerte! 🍀</p>
-    </section>
+<section class="tarjeta" id="registro">
 
-    <section class="tarjeta centro">
-      <h2>🔴 Sorteo en vivo</h2>
-      <p class="ayuda" id="estadoSorteo">
-        Esperando el próximo sorteo...
-      </p>
+  <h2>🎟️ Ingresa a la sala</h2>
 
-      <div style="font-size:65px">🎁</div>
+  <p class="subtitulo">
+    Escribe tu nombre y apellido para participar
+    en el sorteo Nissan.
+  </p>
 
-      <div class="destacado" id="premioActual">
-        ¡Prepárate para ganar!
-      </div>
+  <form id="formRegistro">
+    <label for="nombre">Nombre y apellido</label>
 
-      <div id="ganadorActual" class="ganador"></div>
-    </section>
+    <input
+      id="nombre"
+      type="text"
+      placeholder="Ejemplo: Carlos Manrique"
+      minlength="3"
+      maxlength="60"
+      required
+    >
 
-    <section class="resumen">
-      <div class="tarjeta centro">
-        <div class="numero" id="totalParticipantes">0</div>
-        <p class="ayuda">Participantes</p>
-      </div>
+    <button id="btnRegistro" class="ancho" type="submit">
+      🎟️ INGRESAR A LA SALA
+    </button>
+  </form>
 
-      <div class="tarjeta centro">
-        <div class="numero" id="totalGanadores">0</div>
-        <p class="ayuda">Premios sorteados</p>
-      </div>
-    </section>
+  <div id="mensajeRegistro" class="error" role="status"></div>
 
-    <section class="tarjeta">
-      <h2>🎁 Premios del evento</h2>
-      <div id="listaPremios">
-        <p class="ayuda">Esperando que se publiquen los premios...</p>
-      </div>
-    </section>
+</section>
 
-    <section class="tarjeta">
-      <h2>🏆 Ganadores</h2>
-      <div id="listaGanadores">
-        <p class="ayuda">Todavía no hay ganadores.</p>
-      </div>
-    </section>
+<section class="tarjeta centro oculto" id="registroExitoso">
 
-    <footer>
-      🎉 Celebración de fin de año<br>
-      ¡Gracias por participar!
-    </footer>
+  <h2>✅ ¡Bienvenido a la sala!</h2>
 
-  </main>
+  <p class="subtitulo">
+    Tu inscripción quedó registrada.
+  </p>
 
-  <script type="module">
-    import { initializeApp } from
-      "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+  <div class="destacado" id="nombreRegistrado"></div>
 
-    import {
-      getAuth,
-      signInAnonymously,
-      onAuthStateChanged
-    } from
-      "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+  <p>🍀 ¡Mucha suerte!</p>
 
-    import {
-      getDatabase,
-      ref,
-      set,
-      get,
-      onValue,
-      serverTimestamp
-    } from
-      "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+</section>
 
-    // CONFIGURACIÓN DE TU PROYECTO FIREBASE
-    const firebaseConfig = {
-      apiKey: "AIzaSyBH7jNJB13NOwPLqnPYe68w4Qle-knKhzs",
-      authDomain: "sorteo-f99b5.firebaseapp.com",
-      databaseURL: "https://sorteo-f99b5-default-rtdb.firebaseio.com",
-      projectId: "sorteo-f99b5",
-      storageBucket: "sorteo-f99b5.firebasestorage.app",
-      messagingSenderId: "97226707330",
-      appId: "1:97226707330:web:bf9b206f2ecb45c9703f9b",
-      measurementId: "G-B64BYBF7Q"
-    };
+<section class="tarjeta centro">
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getDatabase(app);
+  <h2>🔴 Sorteo en vivo</h2>
 
-    const ruta = "eventoFinDeAno";
-    const $ = id => document.getElementById(id);
+  <p id="estadoSorteo" class="subtitulo">
+    Esperando el próximo sorteo...
+  </p>
 
-    let usuario = null;
-    let registrado = false;
+  <div style="font-size:70px">🎁</div>
 
-    function mostrarError(error) {
-      console.error(error);
+  <div class="destacado" id="premioActual">
+    ¡Prepárate para ganar!
+  </div>
 
-      const codigos = {
-        "auth/operation-not-allowed":
-          "Debes activar el acceso anónimo en Firebase Authentication.",
-        "auth/unauthorized-domain":
-          "Debes autorizar el dominio de GitHub Pages en Firebase.",
-        "PERMISSION_DENIED":
-          "Firebase rechazó la operación. Revisa las reglas."
-      };
+  <h2 class="ganador" id="ganadorActual"></h2>
 
-      return codigos[error.code] ||
-        error.message ||
-        "Ocurrió un error. Intenta nuevamente.";
+</section>
+
+<section class="resumen">
+
+  <div class="tarjeta centro">
+    <div class="numero" id="totalParticipantes">0</div>
+    <p class="subtitulo">👥 Participantes</p>
+  </div>
+
+  <div class="tarjeta centro">
+    <div class="numero" id="totalGanadores">0</div>
+    <p class="subtitulo">🏆 Premios sorteados</p>
+  </div>
+
+</section>
+
+<section class="tarjeta">
+
+  <h2>👥 Personas en la sala</h2>
+
+  <div id="listaParticipantes">
+    <p class="subtitulo">Esperando participantes...</p>
+  </div>
+
+</section>
+
+<section class="tarjeta">
+
+  <h2>🎁 Premios Nissan</h2>
+
+  <div id="listaPremios">
+    <p class="subtitulo">
+      Los premios aparecerán próximamente.
+    </p>
+  </div>
+
+</section>
+
+<section class="tarjeta">
+
+  <h2>🏆 Ganadores</h2>
+
+  <div id="listaGanadores">
+    <p class="subtitulo">
+      Todavía no hay ganadores.
+    </p>
+  </div>
+
+</section>
+
+<section class="tarjeta admin">
+
+  <h2>🎛️ Organización del evento</h2>
+
+  <p class="subtitulo">
+    Acceso exclusivo para el administrador.
+  </p>
+
+  <a class="boton" href="sorteo.html">
+    🔐 INGRESAR COMO ADMINISTRADOR
+  </a>
+
+</section>
+
+<footer>
+  🎉 Celebración de fin de año Nissan
+</footer>
+
+</main>
+
+<script type="module">
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+  getAuth,
+  signInAnonymously,
+  onAuthStateChanged
+} from
+"https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+import {
+  getDatabase,
+  ref,
+  get,
+  set,
+  onValue,
+  serverTimestamp
+} from
+"https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey:"AIzaSyBH7jNJB13NOwPLqnPYe68w4Qle-knKhzs",
+  authDomain:"sorteo-f99b5.firebaseapp.com",
+  databaseURL:"https://sorteo-f99b5-default-rtdb.firebaseio.com",
+  projectId:"sorteo-f99b5",
+  storageBucket:"sorteo-f99b5.firebasestorage.app",
+  messagingSenderId:"97226707330",
+  appId:"1:97226707330:web:bf9b206f2ecb45c9703f9b"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
+
+const ruta="eventoFinDeAno";
+const $=id=>document.getElementById(id);
+
+let usuario=null;
+let escuchando=false;
+let registrado=false;
+
+function crearElemento(tag,contenido,clase=""){
+  const e=document.createElement(tag);
+  e.textContent=contenido;
+  if(clase)e.className=clase;
+  return e;
+}
+
+function mostrarRegistro(nombre){
+  registrado=true;
+  $("registro").classList.add("oculto");
+  $("registroExitoso").classList.remove("oculto");
+  $("nombreRegistrado").textContent=nombre;
+}
+
+async function verificarRegistro(){
+  const snap=await get(
+    ref(db,`${ruta}/participantes/${usuario.uid}`)
+  );
+
+  if(snap.exists()){
+    mostrarRegistro(snap.val().nombre);
+  }
+}
+
+onAuthStateChanged(auth,async user=>{
+  try{
+    if(!user){
+      await signInAnonymously(auth);
+      return;
     }
 
-    function elementoTexto(etiqueta, texto, clase = "") {
-      const elemento = document.createElement(etiqueta);
-      elemento.textContent = texto;
-      if (clase) elemento.className = clase;
-      return elemento;
+    usuario=user;
+
+    if(user.isAnonymous){
+      await verificarRegistro();
+    }else{
+      $("mensajeRegistro").textContent=
+        "Hay una sesión de administrador activa. " +
+        "Cierra esa sesión para registrar un participante.";
+      $("btnRegistro").disabled=true;
     }
 
-    function mostrarRegistro(nombre) {
-      registrado = true;
-      $("registro").classList.add("oculto");
-      $("registroExitoso").classList.remove("oculto");
-      $("nombreRegistrado").textContent = nombre;
+    if(!escuchando){
+      escucharDatos();
+      escuchando=true;
     }
 
-    async function verificarRegistro() {
-      if (!usuario) return;
+  }catch(error){
+    $("mensajeRegistro").textContent=error.message;
+  }
+});
 
-      const snapshot = await get(
-        ref(db, `${ruta}/participantes/${usuario.uid}`)
-      );
+$("formRegistro").addEventListener("submit",async e=>{
+  e.preventDefault();
 
-      if (snapshot.exists()) {
-        mostrarRegistro(snapshot.val().nombre);
-      }
+  if(!usuario || !usuario.isAnonymous || registrado)return;
+
+  const nombre=$("nombre").value
+    .trim()
+    .replace(/\s+/g," ");
+
+  if(nombre.length<3 || nombre.length>60){
+    $("mensajeRegistro").textContent=
+      "Ingresa un nombre de 3 a 60 caracteres.";
+    return;
+  }
+
+  const boton=$("btnRegistro");
+  boton.disabled=true;
+
+  try{
+    const referencia=ref(
+      db,`${ruta}/participantes/${usuario.uid}`
+    );
+
+    const anterior=await get(referencia);
+
+    if(anterior.exists()){
+      mostrarRegistro(anterior.val().nombre);
+      return;
     }
 
-    async function iniciarSesion() {
-      onAuthStateChanged(auth, async user => {
-        try {
-          if (!user) {
-            await signInAnonymously(auth);
-            return;
-          }
+    await set(referencia,{
+      nombre,
+      ganador:false,
+      fecha:serverTimestamp()
+    });
 
-          usuario = user;
-          await verificarRegistro();
-          escucharDatos();
+    mostrarRegistro(nombre);
 
-        } catch (error) {
-          $("mensajeRegistro").textContent = mostrarError(error);
-          $("mensajeRegistro").className = "mensaje error";
-        }
-      });
-    }
+  }catch(error){
+    $("mensajeRegistro").textContent=error.message;
+  }finally{
+    boton.disabled=false;
+  }
+});
 
-    $("formRegistro").addEventListener("submit", async evento => {
-      evento.preventDefault();
+function escucharDatos(){
 
-      if (!usuario || registrado) return;
+  onValue(
+    ref(db,`${ruta}/participantes`),
+    snap=>{
+      const datos=snap.val()||{};
+      const personas=Object.values(datos);
 
-      const nombre = $("nombre").value.trim().replace(/\s+/g, " ");
+      $("totalParticipantes").textContent=personas.length;
 
-      if (nombre.length < 3 || nombre.length > 60) {
-        $("mensajeRegistro").textContent =
-          "Ingresa un nombre de 3 a 60 caracteres.";
+      const lista=$("listaParticipantes");
+      lista.replaceChildren();
+
+      if(!personas.length){
+        lista.appendChild(
+          crearElemento("p","Todavía no hay participantes.")
+        );
         return;
       }
 
-      const boton = $("btnRegistro");
-      boton.disabled = true;
-      $("mensajeRegistro").textContent = "Registrando...";
-
-      try {
-        const referencia = ref(
-          db,
-          `${ruta}/participantes/${usuario.uid}`
-        );
-
-        const existente = await get(referencia);
-
-        if (existente.exists()) {
-          mostrarRegistro(existente.val().nombre);
-          return;
-        }
-
-        await set(referencia, {
-          nombre: nombre,
-          ganador: false,
-          fecha: serverTimestamp()
+      personas
+        .sort((a,b)=>
+          (a.nombre||"").localeCompare(b.nombre||"")
+        )
+        .forEach(p=>{
+          lista.appendChild(
+            crearElemento(
+              "div",
+              "🎟️ "+(p.nombre||"Participante"),
+              "elemento"
+            )
+          );
         });
+    },
+    error=>console.error("Participantes:",error)
+  );
 
-        mostrarRegistro(nombre);
+  onValue(
+    ref(db,`${ruta}/premios`),
+    snap=>{
+      const lista=$("listaPremios");
+      lista.replaceChildren();
 
-      } catch (error) {
-        $("mensajeRegistro").textContent = mostrarError(error);
-        $("mensajeRegistro").className = "mensaje error";
-      } finally {
-        boton.disabled = false;
+      const premios=Object.values(snap.val()||{});
+
+      if(!premios.length){
+        lista.appendChild(
+          crearElemento(
+            "p",
+            "Los premios se publicarán próximamente."
+          )
+        );
+        return;
       }
-    });
 
-    let escuchando = false;
+      premios.forEach(p=>{
+        lista.appendChild(
+          crearElemento(
+            "div",
+            "🎁 "+p.nombre+
+            (p.sorteado?" ✅ Sorteado":" ⏳ Pendiente"),
+            "elemento"
+          )
+        );
+      });
+    },
+    error=>console.error("Premios:",error)
+  );
 
-    function escucharDatos() {
-      if (escuchando) return;
-      escuchando = true;
+  onValue(
+    ref(db,`${ruta}/ganadores`),
+    snap=>{
+      const lista=$("listaGanadores");
+      lista.replaceChildren();
 
-      onValue(
-        ref(db, `${ruta}/participantes`),
-        snapshot => {
-          $("totalParticipantes").textContent =
-            snapshot.exists()
-              ? Object.keys(snapshot.val()).length
-              : 0;
-        },
-        error => console.error("Participantes:", error)
-      );
+      const ganadores=Object.values(snap.val()||{})
+        .sort((a,b)=>(b.fecha||0)-(a.fecha||0));
 
-      onValue(
-        ref(db, `${ruta}/premios`),
-        snapshot => {
-          const contenedor = $("listaPremios");
-          contenedor.replaceChildren();
+      $("totalGanadores").textContent=ganadores.length;
 
-          if (!snapshot.exists()) {
-            contenedor.appendChild(
-              elementoTexto(
-                "p",
-                "Los premios se publicarán próximamente.",
-                "ayuda"
-              )
-            );
-            return;
-          }
+      if(!ganadores.length){
+        $("estadoSorteo").textContent=
+          "Esperando el próximo sorteo...";
+        $("premioActual").textContent=
+          "¡Prepárate para ganar!";
+        $("ganadorActual").textContent="";
 
-          Object.values(snapshot.val()).forEach(premio => {
-            const tarjeta = elementoTexto(
-              "div",
-              "",
-              "premio"
-            );
+        lista.appendChild(
+          crearElemento("p","Todavía no hay ganadores.")
+        );
+        return;
+      }
 
-            tarjeta.appendChild(
-              elementoTexto(
-                "strong",
-                premio.nombre || "Premio sorpresa"
-              )
-            );
+      const ultimo=ganadores[0];
 
-            tarjeta.appendChild(
-              elementoTexto(
-                "p",
-                premio.sorteado ? "✅ Sorteado" : "⏳ Pendiente",
-                "ayuda"
-              )
-            );
+      $("estadoSorteo").textContent=
+        "🎉 ¡Tenemos un ganador!";
 
-            contenedor.appendChild(tarjeta);
-          });
-        },
-        error => console.error("Premios:", error)
-      );
+      $("premioActual").textContent=ultimo.premio||"Premio";
 
-      onValue(
-        ref(db, `${ruta}/ganadores`),
-        snapshot => {
-          const contenedor = $("listaGanadores");
-          contenedor.replaceChildren();
+      $("ganadorActual").textContent=
+        "🏆 "+(ultimo.nombre||"Ganador");
 
-          if (!snapshot.exists()) {
-            $("totalGanadores").textContent = "0";
-            $("estadoSorteo").textContent =
-              "Esperando el próximo sorteo...";
-            $("premioActual").textContent =
-              "¡Prepárate para ganar!";
-            $("ganadorActual").textContent = "";
+      ganadores.forEach(g=>{
+        lista.appendChild(
+          crearElemento(
+            "div",
+            "🏆 "+g.nombre+" | 🎁 "+g.premio,
+            "elemento"
+          )
+        );
+      });
+    },
+    error=>console.error("Ganadores:",error)
+  );
+}
+</script>
 
-            contenedor.appendChild(
-              elementoTexto(
-                "p",
-                "Todavía no hay ganadores.",
-                "ayuda"
-              )
-            );
-            return;
-          }
-
-          const ganadores = Object.values(snapshot.val())
-            .sort((a, b) => (b.fecha || 0) - (a.fecha || 0));
-
-          $("totalGanadores").textContent = ganadores.length;
-
-          const ultimo = ganadores[0];
-
-          $("estadoSorteo").textContent =
-            "🎉 ¡Tenemos un ganador!";
-
-          $("premioActual").textContent =
-            ultimo.premio || "Premio";
-
-          $("ganadorActual").textContent =
-            "🏆 " + (ultimo.nombre || "Ganador");
-
-          ganadores.forEach(ganador => {
-            const tarjeta = elementoTexto(
-              "div",
-              "",
-              "premio"
-            );
-
-            tarjeta.appendChild(
-              elementoTexto(
-                "strong",
-                "🎁 " + (ganador.premio || "Premio")
-              )
-            );
-
-            tarjeta.appendChild(
-              elementoTexto(
-                "div",
-                "🏆 " + (ganador.nombre || "Ganador"),
-                "ganador"
-              )
-            );
-
-            contenedor.appendChild(tarjeta);
-          });
-        },
-        error => console.error("Ganadores:", error)
-      );
-    }
-
-    iniciarSesion();
-  </script>
 </body>
 </html>
