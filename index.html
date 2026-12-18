@@ -2,187 +2,544 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Sorteo Fin de Año - En Vivo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gran Sorteo de Fin de Año</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; padding: 14px; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; }
-    .app { width: 100%; max-width: 880px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid #334155; }
-    .brand { font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; display: inline-block; }
-    .dot.ok { background: #10b981; box-shadow: 0 0 8px #10b981; }
-    .card { background: #1e293b; border-radius: 16px; padding: 16px; margin-bottom: 14px; border: 1px solid #334155; }
-    h2, h3 { margin: 0 0 10px 0; }
-    input, select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #475569; background: #0b1120; color: #f8fafc; font-size: 16px; margin-bottom: 10px; }
-    button { width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; color: #fff; background: #3b82f6; cursor: pointer; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .ghost { background: #334155; color: #e2e8f0; padding: 7px 14px; font-size: 0.85rem; width: auto; }
-    .b-ok { background: #10b981; }
-    .b-warn { background: #f59e0b; color: #111827; }
-    .b-err { background: #ef4444; }
-    .b-acc { background: #8b5cf6; }
-    .hide { display: none !important; }
-    .note { color: #94a3b8; font-size: 0.85rem; display: block; margin-bottom: 8px; }
-    .banner { text-align: center; padding: 14px 10px; border-radius: 12px; background: #312e81; margin-bottom: 12px; border: 1px solid #4f46e5; }
-    .banner h2 { margin: 4px 0 0; color: #fde047; font-size: 1.5rem; }
-    .tap-btn { height: 130px; font-size: 1.5rem; border-radius: 16px; background: #10b981; }
-    .k-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .k-0 { background: #e11d48; } .k-1 { background: #2563eb; } .k-2 { background: #d97706; } .k-3 { background: #16a34a; }
-    .win-box { text-align: center; padding: 18px; background: #065f46; border-radius: 14px; border: 2px solid #34d399; }
-    .w-name { font-size: 1.8rem; font-weight: 900; margin: 6px 0; }
-    .grid2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 768px) { .grid2 { grid-template-columns: 1fr 1fr; } }
-    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip { background: #334155; padding: 5px 10px; border-radius: 99px; font-size: 0.82rem; }
-    .chip.won { background: #064e3b; color: #6ee7b7; border: 1px solid #10b981; }
-    ul { list-style: none; padding: 0; margin: 0; max-height: 220px; overflow-y: auto; }
-    li { display: flex; justify-content: space-between; padding: 8px 4px; border-bottom: 1px solid #334155; font-size: 0.88rem; }
+    :root {
+      --fondo: #080e21;
+      --tarjeta: #15213b;
+      --borde: #2c3b59;
+      --texto: #f6f8ff;
+      --secundario: #afbdd5;
+      --dorado: #ffd166;
+      --verde: #35dfab;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at top, #233d70, var(--fondo) 65%);
+      color: var(--texto);
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+    }
+
+    .contenedor {
+      max-width: 800px;
+      margin: auto;
+      padding: 24px 16px 60px;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    .etiqueta {
+      color: var(--dorado);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 8vw, 56px);
+      margin: 15px 0;
+    }
+
+    header p, .ayuda {
+      color: var(--secundario);
+      line-height: 1.6;
+    }
+
+    .tarjeta {
+      background: rgba(21, 33, 59, .95);
+      border: 1px solid var(--borde);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-top: 0;
+    }
+
+    input {
+      width: 100%;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--borde);
+      background: #0b1428;
+      color: white;
+      font-size: 16px;
+      margin: 10px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ffd166, #ff9e46);
+      color: #171717;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .centro { text-align: center; }
+
+    .numero {
+      font-size: 42px;
+      color: var(--verde);
+      font-weight: bold;
+    }
+
+    .estado {
+      display: inline-block;
+      background: #183e39;
+      color: var(--verde);
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .premio {
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 12px;
+      background: #101b32;
+    }
+
+    .premio strong {
+      color: var(--dorado);
+    }
+
+    .ganador {
+      color: var(--verde);
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .oculto { display: none; }
+
+    .mensaje {
+      margin-top: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .error { color: #ff9393; }
+    .exito { color: var(--verde); }
+
+    .destacado {
+      font-size: 26px;
+      color: var(--dorado);
+      font-weight: bold;
+      margin: 15px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .resumen {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .resumen .tarjeta { margin: 0; }
+
+    footer {
+      text-align: center;
+      color: var(--secundario);
+      font-size: 12px;
+      margin-top: 30px;
+    }
   </style>
 </head>
+
 <body>
-  <div class="app">
+  <main class="contenedor">
+
     <header>
-      <div class="brand"><span id="dot" class="dot"></span><span>🎉 Sala (<span id="cPlayers">0</span>)</span></div>
-      <button id="bAdmin" class="ghost" type="button">⚙️ Admin</button>
+      <div class="etiqueta">CELEBRACIÓN ESPECIAL</div>
+      <h1>🎉 GRAN SORTEO 🎁</h1>
+      <p>¡Bienvenido a nuestra celebración de fin de año!</p>
+      <span class="estado">🔴 EVENTO EN VIVO</span>
     </header>
 
-    <section id="vPin" class="card hide" style="border: 2px solid #8b5cf6;">
-      <h3>🔐 Acceso Organizador</h3>
-      <span class="note">Ingresa el PIN de administrador (2026)</span>
-      <div class="row2">
-        <input id="inPin" type="password" inputmode="numeric" placeholder="PIN: 2026" style="margin:0;">
-        <button id="bCheckPin" type="button" class="b-acc">Abrir Panel</button>
-      </div>
-      <span id="pinErr" class="note" style="color:#ef4444;margin:6px 0 0;"></span>
-    </section>
+    <section class="tarjeta" id="registro">
+      <h2>🎟️ Inscríbete para participar</h2>
+      <p class="ayuda">
+        Ingresa tu nombre y apellido para entrar al sorteo.
+        Solo necesitas registrarte una vez.
+      </p>
 
-    <section id="vAdmin" class="card hide" style="border: 2px solid #8b5cf6;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h2 style="margin:0;">🎛️ Panel Anfitrión</h2>
-        <button id="bClose" class="ghost" type="button">Cerrar</button>
-      </div>
-      <div class="grid2">
-        <div>
-          <span class="note">1. Elige o renombra el premio (1 al 20):</span>
-          <select id="selPrize"></select>
-          <input id="inPrize" placeholder="Nombre del premio (ej. Bono / AirPods)">
-          <button id="bSaveP" type="button" class="ghost" style="width:100%;margin-bottom:10px;">💾 Guardar nombre</button>
-          <label style="display:flex;gap:8px;align-items:center;font-size:0.88rem;margin-bottom:12px;">
-            <input type="checkbox" id="chkEx" checked style="width:auto;margin:0;"> Excluir a quienes ya ganaron
-          </label>
-          <div class="row2">
-            <button id="bRaffle" type="button">🎲 Rifa Azar</button>
-            <button id="bReflex" type="button" class="b-warn">⚡ Dedo Rápido</button>
-          </div>
-          <button id="bLobby" type="button" class="ghost" style="width:100%;">⏸️ Pantallas en espera</button>
-        </div>
-        <div>
-          <span class="note">2. Pregunta tipo Kahoot (gana 1° en acertar):</span>
-          <input id="qT" placeholder="Escribe la pregunta...">
-          <div class="row2">
-            <input id="q0" placeholder="Roja (A)" style="margin:0;">
-            <input id="q1" placeholder="Azul (B)" style="margin:0;">
-          </div>
-          <div class="row2">
-            <input id="q2" placeholder="Amarilla (C)" style="margin:0;">
-            <input id="q3" placeholder="Verde (D)" style="margin:0;">
-          </div>
-          <select id="qAns">
-            <option value="0">Correcta: Roja (A)</option>
-            <option value="1">Correcta: Azul (B)</option>
-            <option value="2">Correcta: Amarilla (C)</option>
-            <option value="3">Correcta: Verde (D)</option>
-          </select>
-          <button id="bTrivia" type="button" class="b-acc">🧠 Lanzar Trivia</button>
-          <button id="bReset" type="button" class="b-err" style="margin-top:10px;">🗑️ Reiniciar evento</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="vJoin" class="card">
-      <h2>¡Únete a los 20 Sorteos! 🎁</h2>
-      <span class="note">Escribe tu nombre para participar en vivo desde tu mesa.</span>
-      <form id="fJoin">
-        <input id="inName" placeholder="Tu nombre y apellido" maxlength="30" required>
-        <button type="submit" class="b-ok">Entrar a la sala</button>
+      <form id="formRegistro">
+        <label for="nombre">Nombre y apellido</label>
+        <input
+          id="nombre"
+          type="text"
+          placeholder="Ejemplo: Carlos Manrique"
+          minlength="3"
+          maxlength="60"
+          autocomplete="name"
+          required
+        >
+        <button type="submit" id="btnRegistro">
+          🎟️ PARTICIPAR EN EL SORTEO
+        </button>
       </form>
+
+      <div id="mensajeRegistro" class="mensaje" role="status"></div>
     </section>
 
-    <section id="vStage" class="card hide">
-      <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.85rem;">
-        <strong id="pHello" style="color:#c4b5fd;">Jugador</strong>
-        <span id="pProg" style="color:#94a3b8;">Premio 1 de 20</span>
+    <section class="tarjeta centro oculto" id="registroExitoso">
+      <h2>✅ ¡Ya estás participando!</h2>
+      <p class="ayuda">Tu inscripción quedó registrada.</p>
+      <div class="destacado" id="nombreRegistrado"></div>
+      <p>¡Mucha suerte! 🍀</p>
+    </section>
+
+    <section class="tarjeta centro">
+      <h2>🔴 Sorteo en vivo</h2>
+      <p class="ayuda" id="estadoSorteo">
+        Esperando el próximo sorteo...
+      </p>
+
+      <div style="font-size:65px">🎁</div>
+
+      <div class="destacado" id="premioActual">
+        ¡Prepárate para ganar!
       </div>
-      <div class="banner">
-        <div style="font-size:0.78rem;color:#c7d2fe;">EN JUEGO AHORA:</div>
-        <h2 id="liveTitle">Esperando al anfitrión...</h2>
+
+      <div id="ganadorActual" class="ganador"></div>
+    </section>
+
+    <section class="resumen">
+      <div class="tarjeta centro">
+        <div class="numero" id="totalParticipantes">0</div>
+        <p class="ayuda">Participantes</p>
       </div>
-      <div id="stLobby" style="text-align:center;padding:10px 0;">👀 Atento a tu celular... aquí saldrá el sorteo o reto.</div>
-      <div id="stSpin" class="hide" style="text-align:center;padding:14px 0;">
-        <span class="note">Sorteando en vivo...</span>
-        <div id="rName" style="font-size:1.7rem;font-weight:900;color:#38bdf8;">🎲 Girando...</div>
-      </div>
-      <div id="stWait" class="hide" style="text-align:center;padding:16px 0;">
-        <h3 style="color:#fde047;">⚡ ¡PREPÁRATE!</h3>
-        <span>Toca el botón verde apenas aparezca.</span>
-      </div>
-      <div id="stGo" class="hide"><button id="bTap" type="button" class="tap-btn">¡TOCA YA! 🚀</button></div>
-      <div id="stTrivia" class="hide">
-        <h3 id="tQ" style="text-align:center;"></h3>
-        <div id="tOpts" class="k-grid"></div>
-        <span id="tMsg" class="note" style="text-align:center;margin-top:8px;"></span>
-      </div>
-      <div id="stWin" class="hide">
-        <div class="win-box">
-          <div style="font-size:2rem;">🏆</div>
-          <div class="w-name" id="wName"></div>
-          <div id="wDesc" style="font-size:0.9rem;"></div>
-        </div>
+
+      <div class="tarjeta centro">
+        <div class="numero" id="totalGanadores">0</div>
+        <p class="ayuda">Premios sorteados</p>
       </div>
     </section>
 
-    <div class="grid2">
-      <section class="card">
-        <h3>🏅 Ganadores (<span id="cWon">0</span>/20)</h3>
-        <ul id="listWon"></ul>
-      </section>
-      <section class="card">
-        <h3>👥 Conectados en la mesa</h3>
-        <div id="boxChips" class="chips"></div>
-      </section>
-    </div>
-  </div>
+    <section class="tarjeta">
+      <h2>🎁 Premios del evento</h2>
+      <div id="listaPremios">
+        <p class="ayuda">Esperando que se publiquen los premios...</p>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>🏆 Ganadores</h2>
+      <div id="listaGanadores">
+        <p class="ayuda">Todavía no hay ganadores.</p>
+      </div>
+    </section>
+
+    <footer>
+      🎉 Celebración de fin de año<br>
+      ¡Gracias por participar!
+    </footer>
+
+  </main>
 
   <script type="module">
-    const PIN = "2026";
-    const $ = (id) => document.getElementById(id);
+    import { initializeApp } from
+      "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
-    $("bAdmin").onclick = () => {
-      if (!$("vAdmin").classList.contains("hide")) { $("vAdmin").classList.add("hide"); return; }
-      $("vPin").classList.toggle("hide");
-      $("pinErr").textContent = "";
-      $("inPin").focus();
-    };
-    $("bClose").onclick = () => $("vAdmin").classList.add("hide");
+    import {
+      getAuth,
+      signInAnonymously,
+      onAuthStateChanged
+    } from
+      "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
-    const base = ["https://www", "gstatic", "com"].join(".") + "/firebasejs/11.1.0";
-    const { initializeApp } = await import(base + "/firebase-app.js");
-    const { getDatabase, ref, set, update, push, get, onValue, runTransaction, remove } = await import(base + "/firebase-database.js");
+    import {
+      getDatabase,
+      ref,
+      set,
+      get,
+      onValue,
+      serverTimestamp
+    } from
+      "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
 
-    const app = initializeApp({
-      apiKey: "AIzaSyBH7JNJBi3NOwPLqnPye6Bw4Qle-knKhzs",
+    // CONFIGURACIÓN DE TU PROYECTO FIREBASE
+    const firebaseConfig = {
+      apiKey: "AIzaSyBH7jNJB13NOwPLqnPYe68w4Qle-knKhzs",
       authDomain: "sorteo-f99b5.firebaseapp.com",
       databaseURL: "https://sorteo-f99b5-default-rtdb.firebaseio.com",
       projectId: "sorteo-f99b5",
       storageBucket: "sorteo-f99b5.firebasestorage.app",
       messagingSenderId: "97226707330",
-      appId: "1:97226707330:web:bf9b206f2ecb45c9703f9b"
+      appId: "1:97226707330:web:bf9b206f2ecb45c9703f9b",
+      measurementId: "G-B64BYBF7Q"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    const ruta = "eventoFinDeAno";
+    const $ = id => document.getElementById(id);
+
+    let usuario = null;
+    let registrado = false;
+
+    function mostrarError(error) {
+      console.error(error);
+
+      const codigos = {
+        "auth/operation-not-allowed":
+          "Debes activar el acceso anónimo en Firebase Authentication.",
+        "auth/unauthorized-domain":
+          "Debes autorizar el dominio de GitHub Pages en Firebase.",
+        "PERMISSION_DENIED":
+          "Firebase rechazó la operación. Revisa las reglas."
+      };
+
+      return codigos[error.code] ||
+        error.message ||
+        "Ocurrió un error. Intenta nuevamente.";
+    }
+
+    function elementoTexto(etiqueta, texto, clase = "") {
+      const elemento = document.createElement(etiqueta);
+      elemento.textContent = texto;
+      if (clase) elemento.className = clase;
+      return elemento;
+    }
+
+    function mostrarRegistro(nombre) {
+      registrado = true;
+      $("registro").classList.add("oculto");
+      $("registroExitoso").classList.remove("oculto");
+      $("nombreRegistrado").textContent = nombre;
+    }
+
+    async function verificarRegistro() {
+      if (!usuario) return;
+
+      const snapshot = await get(
+        ref(db, `${ruta}/participantes/${usuario.uid}`)
+      );
+
+      if (snapshot.exists()) {
+        mostrarRegistro(snapshot.val().nombre);
+      }
+    }
+
+    async function iniciarSesion() {
+      onAuthStateChanged(auth, async user => {
+        try {
+          if (!user) {
+            await signInAnonymously(auth);
+            return;
+          }
+
+          usuario = user;
+          await verificarRegistro();
+          escucharDatos();
+
+        } catch (error) {
+          $("mensajeRegistro").textContent = mostrarError(error);
+          $("mensajeRegistro").className = "mensaje error";
+        }
+      });
+    }
+
+    $("formRegistro").addEventListener("submit", async evento => {
+      evento.preventDefault();
+
+      if (!usuario || registrado) return;
+
+      const nombre = $("nombre").value.trim().replace(/\s+/g, " ");
+
+      if (nombre.length < 3 || nombre.length > 60) {
+        $("mensajeRegistro").textContent =
+          "Ingresa un nombre de 3 a 60 caracteres.";
+        return;
+      }
+
+      const boton = $("btnRegistro");
+      boton.disabled = true;
+      $("mensajeRegistro").textContent = "Registrando...";
+
+      try {
+        const referencia = ref(
+          db,
+          `${ruta}/participantes/${usuario.uid}`
+        );
+
+        const existente = await get(referencia);
+
+        if (existente.exists()) {
+          mostrarRegistro(existente.val().nombre);
+          return;
+        }
+
+        await set(referencia, {
+          nombre: nombre,
+          ganador: false,
+          fecha: serverTimestamp()
+        });
+
+        mostrarRegistro(nombre);
+
+      } catch (error) {
+        $("mensajeRegistro").textContent = mostrarError(error);
+        $("mensajeRegistro").className = "mensaje error";
+      } finally {
+        boton.disabled = false;
+      }
     });
 
-    const db = getDatabase(app);
-    const rootR = ref(db, "eventoFinDeAno");
-    const prizesR = ref(db, "eventoFinDeAno/premios");
-    const stateR = ref(db, "eventoFinDeAno/estado");
+    let escuchando = false;
 
+    function escucharDatos() {
+      if (escuchando) return;
+      escuchando = true;
+
+      onValue(
+        ref(db, `${ruta}/participantes`),
+        snapshot => {
+          $("totalParticipantes").textContent =
+            snapshot.exists()
+              ? Object.keys(snapshot.val()).length
+              : 0;
+        },
+        error => console.error("Participantes:", error)
+      );
+
+      onValue(
+        ref(db, `${ruta}/premios`),
+        snapshot => {
+          const contenedor = $("listaPremios");
+          contenedor.replaceChildren();
+
+          if (!snapshot.exists()) {
+            contenedor.appendChild(
+              elementoTexto(
+                "p",
+                "Los premios se publicarán próximamente.",
+                "ayuda"
+              )
+            );
+            return;
+          }
+
+          Object.values(snapshot.val()).forEach(premio => {
+            const tarjeta = elementoTexto(
+              "div",
+              "",
+              "premio"
+            );
+
+            tarjeta.appendChild(
+              elementoTexto(
+                "strong",
+                premio.nombre || "Premio sorpresa"
+              )
+            );
+
+            tarjeta.appendChild(
+              elementoTexto(
+                "p",
+                premio.sorteado ? "✅ Sorteado" : "⏳ Pendiente",
+                "ayuda"
+              )
+            );
+
+            contenedor.appendChild(tarjeta);
+          });
+        },
+        error => console.error("Premios:", error)
+      );
+
+      onValue(
+        ref(db, `${ruta}/ganadores`),
+        snapshot => {
+          const contenedor = $("listaGanadores");
+          contenedor.replaceChildren();
+
+          if (!snapshot.exists()) {
+            $("totalGanadores").textContent = "0";
+            $("estadoSorteo").textContent =
+              "Esperando el próximo sorteo...";
+            $("premioActual").textContent =
+              "¡Prepárate para ganar!";
+            $("ganadorActual").textContent = "";
+
+            contenedor.appendChild(
+              elementoTexto(
+                "p",
+                "Todavía no hay ganadores.",
+                "ayuda"
+              )
+            );
+            return;
+          }
+
+          const ganadores = Object.values(snapshot.val())
+            .sort((a, b) => (b.fecha || 0) - (a.fecha || 0));
+
+          $("totalGanadores").textContent = ganadores.length;
+
+          const ultimo = ganadores[0];
+
+          $("estadoSorteo").textContent =
+            "🎉 ¡Tenemos un ganador!";
+
+          $("premioActual").textContent =
+            ultimo.premio || "Premio";
+
+          $("ganadorActual").textContent =
+            "🏆 " + (ultimo.nombre || "Ganador");
+
+          ganadores.forEach(ganador => {
+            const tarjeta = elementoTexto(
+              "div",
+              "",
+              "premio"
+            );
+
+            tarjeta.appendChild(
+              elementoTexto(
+                "strong",
+                "🎁 " + (ganador.premio || "Premio")
+              )
+            );
+
+            tarjeta.appendChild(
+              elementoTexto(
+                "div",
+                "🏆 " + (ganador.nombre || "Ganador"),
+                "ganador"
+              )
+            );
+
+            contenedor.appendChild(tarjeta);
+          });
+        },
+        error => console.error("Ganadores:", error)
+      );
+    }
+
+    iniciarSesion();
+  </script>
+</body>
+</html>
