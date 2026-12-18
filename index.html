@@ -2,146 +2,338 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sorteo - Registro en Vivos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sorteo Fin de Año - En Vivo</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #f3f4f6; margin: 0; padding: 24px; color: #1f2937; }
-    .container { max-width: 520px; margin: 0 auto; background: #ffffff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    h1 { margin-top: 0; font-size: 1.5rem; text-align: center; }
-    .status { font-size: 0.85rem; text-align: center; margin-bottom: 16px; color: #059669; }
-    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; }
-    input { width: 100%; padding: 10px 12px; margin-bottom: 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; }
-    button { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
-    button:hover { background: #1d4ed8; }
-    button.sortear { background: #059669; margin-top: 12px; }
-    button.sortear:hover { background: #047857; }
-    .mensaje { margin-top: 12px; text-align: center; font-weight: 600; min-height: 22px; }
-    h2 { font-size: 1.1rem; margin-top: 24px; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; }
-    ul { list-style: none; padding: 0; margin: 0; max-height: 260px; overflow-y: auto; }
-    li { display: flex; justify-content: space-between; padding: 10px 8px; border-bottom: 1px solid #f3f4f6; font-size: 0.95rem; }
-    .boleta-badge { background: #dbeafe; color: #1e40af; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-light: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --accent: #8b5cf6;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 960px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-light);
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--warning);
+      display: inline-block;
+    }
+    .live-dot.ok { background: var(--success); box-shadow: 0 0 8px var(--success); }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--card-light);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      width: auto;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    h1, h2, h3 { margin-top: 0; }
+
+    input, select {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--card-light);
+      background: #0b1120;
+      color: var(--text);
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      background: var(--primary);
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s;
+    }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-success { background: var(--success); }
+    .btn-warning { background: var(--warning); color: #111827; }
+    .btn-danger { background: var(--danger); }
+    .btn-accent { background: var(--accent); }
+
+    .hidden { display: none !important; }
+
+    .stage-badge {
+      display: inline-block;
+      background: rgba(139, 92, 246, 0.2);
+      color: #c4b5fd;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .prize-banner {
+      text-align: center;
+      padding: 18px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      margin-bottom: 16px;
+      border: 1px solid #4338ca;
+    }
+    .prize-banner h2 {
+      margin: 4px 0 0 0;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      color: #fde047;
+    }
+
+    /* Botón de reflejos */
+    .tap-btn {
+      height: 150px;
+      font-size: 1.6rem;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.02); }
+    }
+
+    /* Botones tipo Kahoot */
+    .kahoot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .k-opt {
+      padding: 18px 12px;
+      font-size: 1rem;
+      border-radius: 14px;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      word-break: break-word;
+    }
+    .k-0 { background: #e11d48; }
+    .k-1 { background: #2563eb; }
+    .k-2 { background: #d97706; }
+    .k-3 { background: #16a34a; }
+
+    .winner-reveal {
+      text-align: center;
+      padding: 24px 16px;
+      background: linear-gradient(135deg, #065f46, #047857);
+      border-radius: 16px;
+      border: 2px solid #34d399;
+      margin: 12px 0;
+    }
+    .winner-reveal .crown { font-size: 2.6rem; }
+    .winner-reveal .w-name { font-size: clamp(1.6rem, 5vw, 2.5rem); font-weight: 900; margin: 6px 0; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      background: var(--card-light);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .chip.won {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid #059669;
+    }
+
+    .history-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .history-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 0.92rem;
+    }
+
+    /* Panel Admin */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .admin-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .admin-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .small-note {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>🎟️ Registro del Sorteo</h1>
-    <div id="estadoConexion" class="status">Conectando con Firebase...</div>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <span id="dot" class="live-dot"></span>
+        <span>🎉 Fin de Año (<span id="countPlayers">0</span> en sala)</span>
+      </div>
+      <button id="btnToggleAdmin" class="btn-ghost" type="button">⚙️ Admin</button>
+    </header>
 
-    <form id="formSorteo">
-      <label for="nombre">Nombre completo</label>
-      <input type="text" id="nombre" placeholder="Ej. Juan Pérez" required />
+    <!-- 1. REGISTRO DEL JUGADOR EN EL CELULAR -->
+    <section id="viewJoin" class="card">
+      <h2>¡Únete a los 20 Sorteos! 🎁</h2>
+      <p class="small-note">Ingresa tu nombre para participar desde tu mesa en las rifas y retos rápidos en vivo.</p>
+      <form id="formJoin">
+        <input type="text" id="inputPlayerName" placeholder="Tu nombre y apellido" maxlength="32" required />
+        <button type="submit" class="btn-success">Entrar a la sala en vivo</button>
+      </form>
+    </section>
 
-      <label for="boleta">Número de boleta</label>
-      <input type="number" id="boleta" placeholder="Ej. 42" min="0" required />
+    <!-- 2. PANTALLA EN VIVO PARA TODOS LOS CELULARES -->
+    <section id="viewStage" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span class="stage-badge" id="playerGreeting">Jugador</span>
+        <span class="small-note" id="prizeProgress">Premio 1 de 20</span>
+      </div>
 
-      <button type="submit">Registrar boleta</button>
-    </form>
+      <div class="prize-banner">
+        <div class="small-note" style="color:#c7d2fe;">EN JUEGO AHORA:</div>
+        <h2 id="livePrizeTitle">Esperando al anfitrión...</h2>
+      </div>
 
-    <button id="btnGanador" class="sortear" type="button">🏆 Elegir ganador al azar</button>
-    <div id="mensaje" class="mensaje"></div>
+      <!-- Estado: Lobby / Espera -->
+      <div id="stateLobby" style="text-align:center; padding: 14px 0;">
+        <p style="font-size:1.1rem; margin:0;">👀 Mira tu pantalla... el próximo sorteo o reto aparecerá aquí automáticamente.</p>
+      </div>
 
-    <h2>Boletas registradas (<span id="contador">0</span>)</h2>
-    <ul id="listaParticipantes"></ul>
-  </div>
+      <!-- Estado: Rifa girando -->
+      <div id="stateSpinning" class="hidden" style="text-align:center; padding: 18px 0;">
+        <div style="font-size:0.95rem; color:var(--muted);">Sorteando entre los conectados...</div>
+        <div id="rouletteName" style="font-size:2rem; font-weight:900; color:#38bdf8; margin-top:8px;">🎲 Girando...</div>
+      </div>
 
-  <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { getDatabase, ref, set, get, onValue } from "https://gstatic.com";
+      <!-- Estado: Reto Relámpago (Dedos Rápidos) -->
+      <div id="stateReflexWait" class="hidden" style="text-align:center; padding: 20px 0;">
+        <h3 style="color:#fde047; margin-bottom:6px;">⚡ ¡PREPÁRATE!</h3>
+        <p style="margin:0;">Cuando aparezca el botón verde, tócalo antes que todos en la mesa.</p>
+      </div>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyBH7JNJBi3NOwPLqnPye6Bw4Qle-knKhzs",
-      authDomain: "sorteo-f99b5.firebaseapp.com",
-      databaseURL: "https://sorteo-f99b5-default-rtdb.firebaseio.com",
-      projectId: "sorteo-f99b5",
-      storageBucket: "sorteo-f99b5.firebasestorage.app",
-      messagingSenderId: "97226707330",
-      appId: "1:97226707330:web:bf9b206f2ecb45c9703f9b",
-      measurementId: "G-B64BYBFF7Q"
-    };
+      <div id="stateReflexGo" class="hidden">
+        <button id="btnFastTap" type="button" class="tap-btn">¡TOCA YA! 🚀</button>
+      </div>
 
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-    const boletasRef = ref(db, "boletas");
+      <!-- Estado: Trivia tipo Kahoot -->
+      <div id="stateTrivia" class="hidden">
+        <h3 id="triviaQuestionText" style="text-align:center; margin-bottom:12px;">¿Pregunta?</h3>
+        <div id="triviaOptionsBox" class="kahoot-grid"></div>
+        <p id="triviaFeedback" class="small-note" style="text-align:center; margin-top:10px;"></p>
+      </div>
 
-    const form = document.getElementById("formSorteo");
-    const lista = document.getElementById("listaParticipantes");
-    const contador = document.getElementById("contador");
-    const mensaje = document.getElementById("mensaje");
-    const estadoConexion = document.getElementById("estadoConexion");
-    const btnGanador = document.getElementById("btnGanador");
+      <!-- Estado: Ganador anunciado -->
+      <div id="stateWinner" class="hidden">
+        <div class="winner-reveal">
+          <div class="crown">🏆</div>
+          <div style="font-size:0.9rem; opacity:0.9;">¡GANADOR/A!</div>
+          <div class="w-name" id="winnerNameText">Nombre</div>
+          <div id="winnerMethodText" style="font-size:0.9rem; opacity:0.9;">Premio adjudicado</div>
+        </div>
+      </div>
+    </section>
 
-    let participantesActuales = [];
+    <!-- 3. PANEL DE ADMINISTRADOR (PROTEGIDO CON PIN) -->
+    <section id="viewAdmin" class="card hidden" style="border: 2px solid var(--accent);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="margin:0;">🎛️ Consola del Anfitrión</h2>
+        <button id="btnCloseAdmin" class="btn-ghost" type="button">Cerrar panel</button>
+      </div>
 
-    // Escuchar cambios en tiempo real desde Firebase
-    onValue(boletasRef, (snapshot) => {
-      estadoConexion.textContent = "🟢 Conectado en tiempo real";
-      lista.innerHTML = "";
-      participantesActuales = [];
-
-      const datos = snapshot.val();
-      if (datos) {
-        Object.entries(datos).forEach(([numBoleta, info]) => {
-          participantesActuales.push({ boleta: numBoleta, ...info });
-          const li = document.createElement("li");
-          const spanNombre = document.createElement("span");
-          spanNombre.textContent = info.nombre;
-          const spanBoleta = document.createElement("span");
-          spanBoleta.className = "boleta-badge";
-          spanBoleta.textContent = `#${numBoleta}`;
-          li.append(spanNombre, spanBoleta);
-          lista.appendChild(li);
-        });
-      }
-      contador.textContent = participantesActuales.length;
-    }, (error) => {
-      estadoConexion.style.color = "#dc2626";
-      estadoConexion.textContent = "🔴 Error de permisos: revisa las Reglas en Firebase";
-      console.error(error);
-    });
-
-    // Guardar boleta evitando duplicados
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const nombre = document.getElementById("nombre").value.trim();
-      const boleta = document.getElementById("boleta").value.trim();
-      const boletaEspecificaRef = ref(db, `boletas/${boleta}`);
-
-      try {
-        const existe = await get(boletaEspecificaRef);
-        if (existe.exists()) {
-          mensaje.style.color = "#dc2626";
-          mensaje.textContent = `⚠️ La boleta #${boleta} ya está ocupada.`;
-          return;
-        }
-
-        await set(boletaEspecificaRef, {
-          nombre: nombre,
-          fecha: new Date().toISOString()
-        });
-
-        mensaje.style.color = "#059669";
-        mensaje.textContent = `✅ Boleta #${boleta} registrada para ${nombre}`;
-        form.reset();
-      } catch (err) {
-        mensaje.style.color = "#dc2626";
-        mensaje.textContent = "❌ No se pudo guardar. Verifica las reglas de Realtime Database.";
-        console.error(err);
-      }
-    });
-
-    // Elegir ganador al azar entre los registrados
-    btnGanador.addEventListener("click", () => {
-      if (participantesActuales.length === 0) {
-        mensaje.style.color = "#d97706";
-        mensaje.textContent = "Aún no hay boletas registradas.";
-        return;
-      }
-      const indice = Math.floor(Math.random() * participantesActuales.length);
-      const ganador = participantesActuales[indice];
-      mensaje.style.color = "#1d4ed8";
-      mensaje.textContent = `🎉 Ganador: ${ganador.nombre} con la boleta #${ganador.boleta}`;
-    });
-  </script>
-</body>
-</html>
+      <div class="admin-grid">
+        <!-- Columna 1: Seleccionar Premio y Modo -->
+        <div>
+          <label class="small-note">1. Selecciona o edita el premio actual (1 al 20):</label>
+          <select id="selectPrize"></select>
